@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>THE CLIMB — Your Journey to Greatness</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #f0d080;
+    --gold-dim: rgba(201,168,76,0.18);
+    --navy: #0a0e1a;
+    --navy-mid: #111827;
+    --navy-light: #1a2540;
+    --white: #ffffff;
+    --muted: rgba(255,255,255,0.55);
+    --peach: #f7cbb0;
+    --sky: #b8d4f0;
+    --lavender: #d4c8f0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Manrope', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  /* ══════════════════════════════════════════
+     SHARED NAV
+  ══════════════════════════════════════════ */
+  #main-nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 0 5%;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.5s, backdrop-filter 0.5s, box-shadow 0.5s;
+  }
+  #main-nav.scrolled {
+    background: rgba(10,14,26,0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 1px 0 rgba(201,168,76,0.15);
+  }
+  #main-nav.on-about {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: 0 1px 0 rgba(201,168,76,0.12);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-logo-icon {
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+    border-radius: 2px;
+    flex-shrink: 0;
+    box-shadow: 0 0 14px rgba(201,168,76,0.5);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2.2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.72);
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s;
+    padding-bottom: 4px;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 1.5px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover,
+  .nav-links a.active { color: var(--gold); }
+  .nav-links a:hover::after,
+  .nav-links a.active::after { width: 100%; }
+  .nav-links a.active { color: var(--gold); }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--gold), #a8722a);
+    color: var(--white) !important;
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-size: 0.78rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: transform 0.3s, box-shadow 0.3s, opacity 0.3s !important;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.35);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-cta::after { display: none !important; }
+  .nav-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(201,168,76,0.5);
+    color: var(--white) !important;
+    opacity: 1 !important;
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 6px;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px; height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 72px; left: 0; right: 0;
+    background: rgba(10,14,26,0.97);
+    backdrop-filter: blur(20px);
+    padding: 2rem 5%;
+    z-index: 999;
+    flex-direction: column;
+    gap: 1.5rem;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Manrope', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    text-transform: uppercase;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    transition: color 0.3s;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+  .mobile-menu .nav-cta {
+    align-self: flex-start;
+    margin-top: 0.5rem;
+    border-bottom: none !important;
+  }
+
+  /* ══════════════════════════════════════════
+     SECTION 1 — HERO
+  ══════════════════════════════════════════ */
+  #hero {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    background: radial-gradient(ellipse 80% 60% at 60% 40%, #1a2a5e 0%, #0a0e1a 60%, #000000 100%);
+  }
+
+  #particle-canvas {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-bg-shapes {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .geo-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.07);
+    animation: slowSpin 40s linear infinite;
+  }
+  .geo-ring:nth-child(1) { width: 700px; height: 700px; top: -200px; right: -150px; animation-duration: 55s; }
+  .geo-ring:nth-child(2) { width: 500px; height: 500px; top: -100px; right: -50px; animation-duration: 40s; animation-direction: reverse; border-color: rgba(100,140,255,0.06); }
+  .geo-ring:nth-child(3) { width: 300px; height: 300px; bottom: 100px; left: 5%; animation-duration: 30s; border-color: rgba(201,168,76,0.05); }
+  .geo-ring:nth-child(4) { width: 900px; height: 900px; top: -350px; right: -300px; animation-duration: 70s; animation-direction: reverse; border-color: rgba(100,140,255,0.04); }
+
+  @keyframes slowSpin { to { transform: rotate(360deg); } }
+
+  .light-streak {
+    position: absolute;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.3), transparent);
+    animation: streakFall 6s ease-in-out infinite;
+    opacity: 0;
+  }
+  @keyframes streakFall {
+    0% { opacity: 0; transform: translateY(-100px); }
+    20% { opacity: 1; }
+    80% { opacity: 0.6; }
+    100% { opacity: 0; transform: translateY(120vh); }
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 120px 5% 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  /* Left content */
+  .hero-left { display: flex; flex-direction: column; gap: 0; }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.6rem;
+    opacity: 0;
+    transform: translateX(-30px);
+    animation: slideInLeft 0.7s 0.3s forwards;
+  }
+  .eyebrow-line {
+    display: inline-block;
+    width: 32px; height: 1.5px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+
+  .hero-headline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 5rem);
+    font-weight: 700;
+    line-height: 1.08;
+    color: var(--white);
+    margin-bottom: 1.8rem;
+    opacity: 0;
+    transform: translateX(-40px);
+    animation: slideInLeft 0.9s 0.55s forwards;
+  }
+  .hero-headline .accent { color: var(--gold); font-style: italic; }
+  .hero-headline .outline-text {
+    -webkit-text-stroke: 1.5px rgba(201,168,76,0.5);
+    color: transparent;
+  }
+
+  .hero-desc {
+    font-size: 1.02rem;
+    line-height: 1.78;
+    color: rgba(255,255,255,0.62);
+    max-width: 480px;
+    margin-bottom: 2.6rem;
+    font-weight: 400;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: slideUp 0.8s 0.85s forwards;
+  }
+
+  .hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2.4rem;
+    opacity: 0;
+    transform: scale(0.9);
+    animation: popIn 0.7s 1.1s forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--gold) 0%, #a8722a 100%);
+    color: var(--white);
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 15px 32px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 6px 30px rgba(201,168,76,0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(201,168,76,0.55);
+  }
+  .btn-primary svg { flex-shrink: 0; }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    color: var(--white);
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 15px 32px;
+    border-radius: 50px;
+    border: 1.5px solid rgba(255,255,255,0.22);
+    cursor: pointer;
+    text-decoration: none;
+    backdrop-filter: blur(8px);
+    transition: border-color 0.3s, background 0.3s, transform 0.3s;
+  }
+  .btn-secondary:hover {
+    border-color: rgba(201,168,76,0.6);
+    background: rgba(201,168,76,0.08);
+    transform: translateY(-3px);
+  }
+
+  .play-dot {
+    width: 22px; height: 22px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .play-dot::after {
+    content: '';
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 5px 0 5px 8px;
+    border-color: transparent transparent transparent rgba(255,255,255,0.9);
+    margin-left: 2px;
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    opacity: 0;
+    animation: fadeIn 0.8s 1.4s forwards;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: rgba(255,255,255,0.65);
+  }
+  .badge-check {
+    width: 18px; height: 18px;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.35);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .badge-check svg { width: 10px; height: 10px; }
+
+  /* Right Visual */
+  .hero-right {
+    position: relative;
+    height: 560px;
+    opacity: 0;
+    animation: parallaxReveal 1.1s 0.6s forwards;
+  }
+
+  @keyframes parallaxReveal {
+    from { opacity: 0; transform: scale(1.06) translateY(20px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .mountain-scene {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.7), 0 0 0 1px rgba(201,168,76,0.1);
+  }
+  .mountain-scene svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .float-cards {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .glass-card {
+    position: absolute;
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 16px;
+    padding: 14px 18px;
+    min-width: 160px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    pointer-events: auto;
+  }
+  .glass-card.card-1 { top: 6%; right: -5%; animation: floatA 5s ease-in-out infinite; }
+  .glass-card.card-2 { bottom: 32%; left: -6%; animation: floatB 6s ease-in-out infinite 1s; }
+  .glass-card.card-3 { bottom: 7%; right: 4%; animation: floatC 7s ease-in-out infinite 0.5s; }
+
+  @keyframes floatA {
+    0%, 100% { transform: translateY(0px) rotate(-1deg); }
+    50%       { transform: translateY(-12px) rotate(1deg); }
+  }
+  @keyframes floatB {
+    0%, 100% { transform: translateY(0px) rotate(1deg); }
+    50%       { transform: translateY(-10px) rotate(-1deg); }
+  }
+  @keyframes floatC {
+    0%, 100% { transform: translateY(0px) rotate(0.5deg); }
+    50%       { transform: translateY(-14px) rotate(-0.5deg); }
+  }
+
+  .card-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 4px;
+  }
+  .card-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+  }
+  .card-value .up { color: #5eebb6; font-size: 0.9rem; font-family: 'Manrope', sans-serif; font-weight: 700; }
+  .card-sub {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.5);
+    margin-top: 2px;
+  }
+  .card-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #5eebb6;
+    display: inline-block;
+    margin-right: 5px;
+    box-shadow: 0 0 8px #5eebb6;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.5; transform: scale(1.4); }
+  }
+  .card-bar {
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    margin-top: 8px;
+    overflow: hidden;
+  }
+  .card-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    animation: barFill 2.5s ease-out 1.8s both;
+  }
+  @keyframes barFill {
+    from { width: 0%; }
+    to   { width: 85%; }
+  }
+
+  /* Hero animations */
+  @keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-40px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.88); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  /* ══════════════════════════════════════════
+     SECTION 2 — ABOUT
+  ══════════════════════════════════════════ */
+  #about {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 5% 80px;
+  }
+
+  .about-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,
+      #fdebd7 0%,
+      #f5d6e8 20%,
+      #e8d5f0 40%,
+      #c8d9f5 65%,
+      #b8e4f0 100%
+    );
+    z-index: 0;
+  }
+
+  /* Organic abstract shapes */
+  .about-shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .about-shape-1 {
+    width: 520px; height: 520px;
+    background: radial-gradient(circle, rgba(247,185,140,0.45), transparent 70%);
+    top: -120px; left: -80px;
+    animation: driftA 12s ease-in-out infinite;
+  }
+  .about-shape-2 {
+    width: 420px; height: 420px;
+    background: radial-gradient(circle, rgba(180,160,240,0.35), transparent 70%);
+    top: 20%; right: -100px;
+    animation: driftB 15s ease-in-out infinite 2s;
+  }
+  .about-shape-3 {
+    width: 360px; height: 360px;
+    background: radial-gradient(circle, rgba(140,200,255,0.35), transparent 70%);
+    bottom: -80px; left: 30%;
+    animation: driftC 18s ease-in-out infinite 4s;
+  }
+  .about-shape-4 {
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, rgba(255,220,180,0.4), transparent 70%);
+    bottom: 15%; right: 15%;
+    animation: driftA 10s ease-in-out infinite 1s;
+  }
+
+  @keyframes driftA {
+    0%, 100% { transform: translate(0,0) scale(1); }
+    50%       { transform: translate(30px,20px) scale(1.08); }
+  }
+  @keyframes driftB {
+    0%, 100% { transform: translate(0,0) scale(1); }
+    50%       { transform: translate(-25px,30px) scale(1.06); }
+  }
+  @keyframes driftC {
+    0%, 100% { transform: translate(0,0) scale(1); }
+    50%       { transform: translate(20px,-20px) scale(1.05); }
+  }
+
+  /* Decorative outline rings */
+  .about-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.12);
+    pointer-events: none;
+    z-index: 0;
+    animation: slowSpin 50s linear infinite;
+  }
+  .about-ring-1 { width: 600px; height: 600px; top: -200px; right: -100px; animation-duration: 60s; }
+  .about-ring-2 { width: 400px; height: 400px; bottom: -100px; left: -80px; animation-duration: 45s; animation-direction: reverse; border-color: rgba(140,200,255,0.15); }
+
+  .about-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1160px;
+  }
+
+  /* Main card */
+  .about-card {
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border-radius: 32px;
+    box-shadow:
+      0 40px 80px rgba(120,100,180,0.14),
+      0 10px 30px rgba(247,185,140,0.2),
+      0 0 0 1px rgba(255,255,255,0.7);
+    padding: 64px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.9s, transform 0.9s;
+  }
+  .about-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Left side of about card */
+  .about-left { display: flex; flex-direction: column; gap: 0; }
+
+  .about-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.7s 0.2s, transform 0.7s 0.2s;
+  }
+  .about-card.visible .about-eyebrow { opacity: 1; transform: translateX(0); }
+  .eyebrow-dot {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--gold);
+  }
+
+  .about-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: #1a1a2e;
+    margin-bottom: 1.4rem;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.8s 0.35s, transform 0.8s 0.35s;
+  }
+  .about-card.visible .about-heading { opacity: 1; transform: translateX(0); }
+  .about-heading .accent-gold { color: var(--gold); font-style: italic; }
+  .about-heading .accent-line {
+    display: block;
+    position: relative;
+    padding-left: 0;
+  }
+  .about-heading .underline-text {
+    display: inline;
+    position: relative;
+  }
+  .about-heading .underline-text::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    border-radius: 2px;
+  }
+
+  .about-desc {
+    font-size: 0.95rem;
+    line-height: 1.82;
+    color: #4a4a6a;
+    margin-bottom: 2rem;
+    font-weight: 400;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.8s 0.5s, transform 0.8s 0.5s;
+  }
+  .about-card.visible .about-desc { opacity: 1; transform: translateY(0); }
+
+  .about-pillars {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-bottom: 2.4rem;
+    opacity: 0;
+    transition: opacity 0.8s 0.65s;
+  }
+  .about-card.visible .about-pillars { opacity: 1; }
+  .pillar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #3a3a5c;
+    letter-spacing: 0.04em;
+  }
+  .pillar-icon {
+    width: 22px; height: 22px;
+    background: linear-gradient(135deg, var(--gold), #f0d080);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px rgba(201,168,76,0.35);
+  }
+  .pillar-icon svg { width: 11px; height: 11px; }
+
+  .btn-about-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, var(--gold) 0%, #a8722a 100%);
+    color: var(--white);
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 15px 34px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 6px 28px rgba(201,168,76,0.38);
+    transition: transform 0.3s, box-shadow 0.3s;
+    align-self: flex-start;
+    opacity: 0;
+    transform: scale(0.92);
+    transition: opacity 0.7s 0.8s, transform 0.7s 0.8s, box-shadow 0.3s;
+  }
+  .about-card.visible .btn-about-cta {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .btn-about-cta:hover {
+    transform: scale(1) translateY(-3px) !important;
+    box-shadow: 0 12px 38px rgba(201,168,76,0.52) !important;
+  }
+
+  /* Right illustration side */
+  .about-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateX(30px);
+    transition: opacity 0.9s 0.4s, transform 0.9s 0.4s;
+  }
+  .about-card.visible .about-right { opacity: 1; transform: translateX(0); }
+
+  .illustration-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .about-illus-bg {
+    position: absolute;
+    inset: -20px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.06), transparent 70%);
+    animation: breathe 4s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); opacity: 0.7; }
+    50%       { transform: scale(1.05); opacity: 1; }
+  }
+
+  .about-illus-svg {
+    width: 100%;
+    height: auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Floating stat badges on about */
+  .about-float-badge {
+    position: absolute;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 14px;
+    padding: 10px 16px;
+    box-shadow: 0 8px 30px rgba(120,100,180,0.12);
+    z-index: 5;
+    white-space: nowrap;
+  }
+  .about-float-badge.b1 { top: 5%; right: -8%; animation: floatA 5s ease-in-out infinite; }
+  .about-float-badge.b2 { bottom: 12%; left: -10%; animation: floatB 6s ease-in-out infinite 1.2s; }
+
+  .badge-title {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #8888aa;
+    margin-bottom: 2px;
+  }
+  .badge-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #1a1a2e;
+    line-height: 1;
+  }
+  .badge-number .green { color: #22c98e; }
+
+  /* Stats bar below card */
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.2rem;
+    margin-top: 1.6rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s 0.9s, transform 0.8s 0.9s;
+  }
+  .about-card.visible ~ .about-stats,
+  .about-stats.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .stat-chip {
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(201,168,76,0.18);
+    border-radius: 20px;
+    padding: 22px 20px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(120,100,180,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .stat-chip:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(120,100,180,0.14);
+  }
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1a1a2e;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-number span { color: var(--gold); }
+  .stat-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7777aa;
+  }
+
+  /* ══════════════════════════════════════════
+     SCROLL CUE
+  ══════════════════════════════════════════ */
+  .scroll-cue {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    z-index: 10;
+    cursor: pointer;
+    opacity: 0;
+    animation: fadeIn 1s 2s forwards;
+    text-decoration: none;
+  }
+  .scroll-cue-text {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    font-weight: 600;
+  }
+  .scroll-cue-mouse {
+    width: 22px; height: 36px;
+    border: 1.5px solid rgba(255,255,255,0.25);
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .scroll-cue-wheel {
+    position: absolute;
+    width: 3px; height: 7px;
+    background: var(--gold);
+    border-radius: 3px;
+    top: 5px; left: 50%;
+    transform: translateX(-50%);
+    animation: scrollWheel 2s ease-in-out infinite;
+  }
+  @keyframes scrollWheel {
+    0%   { top: 5px; opacity: 1; }
+    100% { top: 22px; opacity: 0; }
+  }
+
+  /* ══════════════════════════════════════════
+     SECTION DIVIDER
+  ══════════════════════════════════════════ */
+  .section-divider {
+    height: 2px;
+    background: linear-gradient(90deg,
+      transparent,
+      rgba(201,168,76,0.5),
+      rgba(201,168,76,0.8),
+      rgba(201,168,76,0.5),
+      transparent
+    );
+    position: relative;
+    z-index: 5;
+  }
+
+  /* ══════════════════════════════════════════
+     RESPONSIVE
+  ══════════════════════════════════════════ */
+  @media (max-width: 1024px) {
+    .hero-inner {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      padding: 100px 5% 60px;
+    }
+    .hero-right { height: 400px; }
+    .glass-card.card-2 { left: 0; }
+    .glass-card.card-1 { right: 0; }
+
+    .about-card {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      padding: 48px 40px;
+    }
+    .about-stats { grid-template-columns: repeat(2, 1fr); }
+    .illustration-wrapper { max-width: 340px; margin: 0 auto; }
+    .about-float-badge.b2 { left: 0; }
+  }
+
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+
+    .hero-headline { font-size: clamp(2.2rem, 7vw, 3.2rem); }
+    .hero-right { height: 320px; }
+    .glass-card.card-3 { display: none; }
+
+    .about-card { padding: 36px 28px; gap: 2.4rem; }
+    .about-heading { font-size: clamp(1.8rem, 5vw, 2.4rem); }
+    .about-stats { grid-template-columns: repeat(2, 1fr); }
+
+    .about-float-badge.b1 { right: 0; top: 0; }
+    .about-float-badge.b2 { left: 0; bottom: 0; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-buttons { flex-direction: column; }
+    .btn-primary, .btn-secondary { justify-content: center; }
+    .about-stats { grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    .stat-chip { padding: 16px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ NAV ═══════════════════ -->
+<nav id="main-nav">
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-icon"></div>
+    The Climb
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#hero" class="active" data-section="hero">Home</a></li>
+    <li><a href="#about" data-section="about">About</a></li>
+    <li><a href="#about">Coaching</a></li>
+    <li><a href="#about">Success Stories</a></li>
+    <li><a href="#about">Community</a></li>
+    <li><a href="#about">Contact</a></li>
+  </ul>
+
+  <a href="#about" class="nav-cta">
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1L11 6L6 11M1 6H11" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Join Now
+  </a>
+
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#hero">Home</a>
+  <a href="#about">About</a>
+  <a href="#about">Coaching</a>
+  <a href="#about">Success Stories</a>
+  <a href="#about">Community</a>
+  <a href="#about">Contact</a>
+  <a href="#about" class="nav-cta">Join Now</a>
+</div>
+
+<!-- ═══════════════════ HERO SECTION ═══════════════════ -->
+<section id="hero">
+  <canvas id="particle-canvas"></canvas>
+
+  <div class="hero-bg-shapes">
+    <div class="geo-ring"></div>
+    <div class="geo-ring"></div>
+    <div class="geo-ring"></div>
+    <div class="geo-ring"></div>
+
+    <!-- Light streaks -->
+    <div class="light-streak" style="left:20%;height:300px;animation-delay:0s;animation-duration:7s;"></div>
+    <div class="light-streak" style="left:35%;height:220px;animation-delay:1.5s;animation-duration:5.5s;"></div>
+    <div class="light-streak" style="left:55%;height:380px;animation-delay:2.8s;animation-duration:8s;"></div>
+    <div class="light-streak" style="left:70%;height:260px;animation-delay:0.8s;animation-duration:6s;"></div>
+    <div class="light-streak" style="left:80%;height:200px;animation-delay:3.5s;animation-duration:7.5s;"></div>
+    <div class="light-streak" style="left:10%;height:340px;animation-delay:4.5s;animation-duration:9s;"></div>
+  </div>
+
+  <div class="hero-inner">
+    <!-- LEFT -->
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-line"></span>
+        Premium Motivation Platform
+      </div>
+
+      <h1 class="hero-headline">
+        Your Journey<br/>
+        to <span class="accent">Greatness</span><br/>
+        <span class="outline-text">Starts Here.</span>
+      </h1>
+
+      <p class="hero-desc">
+        Build discipline, unlock your potential, and climb higher every day.
+        Join a community dedicated to growth, purpose, and achievement.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#about" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2L14 8L8 14M2 8H14" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Start Your Climb
+        </a>
+        <a href="#about" class="btn-secondary">
+          <span class="play-dot"></span>
+          Watch Success Stories
+        </a>
+      </div>
+
+      <div class="hero-badges">
+        <div class="badge">
+          <div class="badge-check">
+            <svg viewBox="0 0 10 8" fill="none"><path d="M1 4L3.8 7L9 1" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          Personal Growth
+        </div>
+        <div class="badge">
+          <div class="badge-check">
+            <svg viewBox="0 0 10 8" fill="none"><path d="M1 4L3.8 7L9 1" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          Mindset Training
+        </div>
+        <div class="badge">
+          <div class="badge-check">
+            <svg viewBox="0 0 10 8" fill="none"><path d="M1 4L3.8 7L9 1" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          Goal Achievement
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT — Mountain Scene SVG -->
+    <div class="hero-right" id="hero-right">
+      <div class="mountain-scene">
+        <svg viewBox="0 0 600 480" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0a0e1a"/>
+              <stop offset="30%" stop-color="#1a2040"/>
+              <stop offset="60%" stop-color="#3d2a10"/>
+              <stop offset="80%" stop-color="#7a4010"/>
+              <stop offset="100%" stop-color="#c06010"/>
+            </linearGradient>
+            <radialGradient id="sunGlow" cx="65%" cy="45%" r="30%">
+              <stop offset="0%" stop-color="#ffdd80" stop-opacity="0.95"/>
+              <stop offset="30%" stop-color="#ff8c00" stop-opacity="0.6"/>
+              <stop offset="70%" stop-color="#ff4500" stop-opacity="0.25"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </radialGradient>
+            <radialGradient id="sunCore" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fffde0"/>
+              <stop offset="40%" stop-color="#ffd060"/>
+              <stop offset="100%" stop-color="#ff9900" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="mtn1" x1="0" y1="0" x2="0.3" y2="1">
+              <stop offset="0%" stop-color="#d8d8e8"/>
+              <stop offset="40%" stop-color="#8090b8"/>
+              <stop offset="100%" stop-color="#2a3050"/>
+            </linearGradient>
+            <linearGradient id="mtn2" x1="0" y1="0" x2="0.2" y2="1">
+              <stop offset="0%" stop-color="#c0c8d8"/>
+              <stop offset="50%" stop-color="#5060a0"/>
+              <stop offset="100%" stop-color="#1a2038"/>
+            </linearGradient>
+            <linearGradient id="mtn3" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4a5070"/>
+              <stop offset="100%" stop-color="#0a0e1a"/>
+            </linearGradient>
+            <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2a3050"/>
+              <stop offset="100%" stop-color="#0a0e1a"/>
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="softBlur">
+              <feGaussianBlur stdDeviation="3"/>
+            </filter>
+            <clipPath id="sceneClip">
+              <rect width="600" height="480"/>
+            </clipPath>
+          </defs>
+
+          <g clip-path="url(#sceneClip)">
+            <!-- Sky -->
+            <rect width="600" height="480" fill="url(#skyGrad)"/>
+            <!-- Sun glow -->
+            <ellipse cx="390" cy="220" rx="200" ry="160" fill="url(#sunGlow)"/>
+            <!-- Cloud wisps -->
+            <ellipse cx="320" cy="180" rx="100" ry="18" fill="rgba(255,220,120,0.07)" filter="url(#softBlur)"/>
+            <ellipse cx="460" cy="160" rx="80" ry="14" fill="rgba(255,200,100,0.06)" filter="url(#softBlur)"/>
+            <ellipse cx="180" cy="200" rx="90" ry="16" fill="rgba(200,200,255,0.05)" filter="url(#softBlur)"/>
+            <ellipse cx="520" cy="200" rx="70" ry="12" fill="rgba(255,180,80,0.06)" filter="url(#softBlur)"/>
+
+            <!-- Sun rays - rotating -->
+            <g transform-origin="390 220" style="animation:slowSpin 30s linear infinite;transform-origin:390px 220px;">
+              <line x1="390" y1="200" x2="390" y2="140" stroke="rgba(255,220,100,0.12)" stroke-width="1.5"/>
+              <line x1="390" y1="240" x2="390" y2="300" stroke="rgba(255,220,100,0.1)" stroke-width="1.5"/>
+              <line x1="370" y1="220" x2="310" y2="220" stroke="rgba(255,220,100,0.1)" stroke-width="1.5"/>
+              <line x1="410" y1="220" x2="460" y2="220" stroke="rgba(255,220,100,0.12)" stroke-width="1.5"/>
+              <line x1="376" y1="206" x2="333" y2="163" stroke="rgba(255,220,100,0.09)" stroke-width="1.5"/>
+              <line x1="404" y1="234" x2="440" y2="270" stroke="rgba(255,220,100,0.09)" stroke-width="1.5"/>
+              <line x1="404" y1="206" x2="440" y2="163" stroke="rgba(255,220,100,0.1)" stroke-width="1.5"/>
+              <line x1="376" y1="234" x2="333" y2="270" stroke="rgba(255,220,100,0.09)" stroke-width="1.5"/>
+            </g>
+
+            <!-- Sun core -->
+            <circle cx="390" cy="220" r="28" fill="url(#sunCore)" filter="url(#glow)"/>
+            <circle cx="390" cy="220" r="14" fill="#fffde0"/>
+
+            <!-- Back mountains -->
+            <polygon points="0,380 100,210 200,300 280,180 360,260 450,170 540,240 600,200 600,480 0,480" fill="url(#mtn3)" opacity="0.5"/>
+
+            <!-- Mid mountains -->
+            <polygon points="-20,480 80,260 180,330 270,200 370,280 460,210 560,270 640,230 640,480" fill="url(#mtn2)"/>
+
+            <!-- Snow caps mid -->
+            <polygon points="270,200 255,230 285,226" fill="rgba(255,255,255,0.7)"/>
+            <polygon points="460,210 448,235 473,230" fill="rgba(255,255,255,0.6)"/>
+
+            <!-- Main foreground mountain -->
+            <polygon points="-20,480 160,380 280,150 400,360 500,420 640,380 640,480" fill="url(#mtn1)"/>
+
+            <!-- Snow on main peak -->
+            <polygon points="280,150 258,200 262,198 270,185 280,175 290,185 298,200 303,200" fill="rgba(255,255,255,0.9)"/>
+
+            <!-- Mountain texture lines -->
+            <line x1="280" y1="150" x2="220" y2="280" stroke="rgba(100,120,180,0.15)" stroke-width="1"/>
+            <line x1="280" y1="150" x2="340" y2="290" stroke="rgba(100,120,180,0.12)" stroke-width="1"/>
+
+            <!-- Ground/foreground rocks -->
+            <polygon points="0,440 0,480 600,480 600,440 450,430 320,435 200,428 80,432" fill="url(#groundGrad)"/>
+
+            <!-- Small rocks -->
+            <ellipse cx="150" cy="455" rx="28" ry="12" fill="#1a2038"/>
+            <ellipse cx="420" cy="460" rx="22" ry="9" fill="#1a2038"/>
+            <ellipse cx="520" cy="452" rx="16" ry="7" fill="#1a2040"/>
+
+            <!-- Human silhouette on summit -->
+            <g transform="translate(252, 118)" filter="url(#glow)">
+              <!-- Body -->
+              <rect x="-3" y="18" width="6" height="18" rx="3" fill="#0a0010"/>
+              <!-- Head -->
+              <circle cx="0" cy="14" r="7" fill="#0a0010"/>
+              <!-- Arms up in triumph -->
+              <line x1="-3" y1="24" x2="-18" y2="16" stroke="#0a0010" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="3" y1="24" x2="18" y2="16" stroke="#0a0010" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- Legs -->
+              <line x1="-2" y1="36" x2="-5" y2="50" stroke="#0a0010" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="2" y1="36" x2="5" y2="50" stroke="#0a0010" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- Glow halo -->
+              <circle cx="0" cy="14" r="20" fill="rgba(255,220,80,0.05)" filter="url(#glow)"/>
+            </g>
+
+            <!-- Golden light shaft from sun to figure -->
+            <polygon points="370,220 410,220 290,155 270,155" fill="rgba(255,200,80,0.04)"/>
+
+            <!-- Stars -->
+            <circle cx="60" cy="50" r="1.2" fill="rgba(255,255,255,0.7)"/>
+            <circle cx="140" cy="30" r="1" fill="rgba(255,255,255,0.6)"/>
+            <circle cx="210" cy="70" r="0.8" fill="rgba(255,255,255,0.5)"/>
+            <circle cx="490" cy="40" r="1.2" fill="rgba(255,255,255,0.6)"/>
+            <circle cx="550" cy="70" r="0.9" fill="rgba(255,255,255,0.5)"/>
+            <circle cx="30" cy="100" r="0.8" fill="rgba(255,255,255,0.4)"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Floating glass cards -->
+      <div class="float-cards">
+        <div class="glass-card card-1">
+          <div class="card-label">Goals Achieved</div>
+          <div class="card-value">+85% <span class="up">/ month</span></div>
+          <div class="card-bar"><div class="card-bar-fill"></div></div>
+        </div>
+
+        <div class="glass-card card-2">
+          <div class="card-label"><span class="card-dot"></span>Daily Progress</div>
+          <div class="card-value">Tracking</div>
+          <div class="card-sub">Real-time insights active</div>
+        </div>
+
+        <div class="glass-card card-3">
+          <div class="card-label">Members</div>
+          <div class="card-value">10,000+</div>
+          <div class="card-sub">Climbing Together</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll cue -->
+  <a href="#about" class="scroll-cue">
+    <span class="scroll-cue-text">Discover More</span>
+    <div class="scroll-cue-mouse">
+      <div class="scroll-cue-wheel"></div>
+    </div>
+  </a>
+</section>
+
+<!-- ═══════════════════ DIVIDER ═══════════════════ -->
+<div class="section-divider"></div>
+
+<!-- ═══════════════════ ABOUT SECTION ═══════════════════ -->
+<section id="about">
+  <div class="about-bg"></div>
+  <div class="about-shape about-shape-1"></div>
+  <div class="about-shape about-shape-2"></div>
+  <div class="about-shape about-shape-3"></div>
+  <div class="about-shape about-shape-4"></div>
+  <div class="about-ring about-ring-1"></div>
+  <div class="about-ring about-ring-2"></div>
+
+  <div class="about-content">
+    <!-- Main Card -->
+    <div class="about-card" id="about-card">
+      <!-- LEFT -->
+      <div class="about-left">
+        <div class="about-eyebrow">
+          <div class="eyebrow-dot"></div>
+          Our Story
+        </div>
+
+        <h2 class="about-heading">
+          About<br/>
+          <span class="accent-line">
+            <span class="underline-text accent-gold">The Climb</span>
+          </span>
+        </h2>
+
+        <p class="about-desc">
+          The Climb was born from a simple truth: every great achievement begins
+          with a single step upward. We built this platform to be the guide,
+          the community, and the framework that transforms ordinary people into
+          extraordinary versions of themselves. We believe discipline is freedom,
+          and that consistent progress compounds into legacy.
+        </p>
+
+        <div class="about-pillars">
+          <div class="pillar-item">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 11 11" fill="none"><path d="M1 6L4 9L10 2" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            Science-backed personal development frameworks
+          </div>
+          <div class="pillar-item">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 11 11" fill="none"><path d="M1 6L4 9L10 2" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            World-class coaches and mentors at every level
+          </div>
+          <div class="pillar-item">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 11 11" fill="none"><path d="M1 6L4 9L10 2" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            A thriving global community of high achievers
+          </div>
+          <div class="pillar-item">
+            <div class="pillar-icon">
+              <svg viewBox="0 0 11 11" fill="none"><path d="M1 6L4 9L10 2" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            Daily tools that build momentum and sustain it
+          </div>
+        </div>
+
+        <a href="#hero" class="btn-about-cta">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1L13 7L7 13M1 7H13" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Start Your Climb
+        </a>
+      </div>
+
+      <!-- RIGHT ILLUSTRATION -->
+      <div class="about-right">
+        <div class="illustration-wrapper">
+          <div class="about-illus-bg"></div>
+
+          <svg class="about-illus-svg" viewBox="0 0 420 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="groundLine" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="transparent"/>
+                <stop offset="30%" stop-color="#c9a84c" stop-opacity="0.4"/>
+                <stop offset="70%" stop-color="#c9a84c" stop-opacity="0.4"/>
+                <stop offset="100%" stop-color="transparent"/>
+              </linearGradient>
+              <linearGradient id="peakGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#c9a84c" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="#e8d5a0" stop-opacity="0.1"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Abstract background shapes -->
+            <circle cx="340" cy="80" r="90" fill="rgba(201,168,76,0.06)" stroke="rgba(201,168,76,0.15)" stroke-width="1"/>
+            <circle cx="340" cy="80" r="60" fill="rgba(201,168,76,0.05)" stroke="rgba(201,168,76,0.12)" stroke-width="0.5"/>
+            <circle cx="80" cy="300" r="60" fill="rgba(140,170,255,0.07)" stroke="rgba(140,170,255,0.14)" stroke-width="1"/>
+
+            <!-- Ascending path / mountain outline -->
+            <path d="M30 360 Q80 280 140 240 Q200 200 210 120 Q220 60 240 40 Q260 60 270 120 Q280 200 340 240 Q390 280 395 360" stroke="url(#peakGrad)" stroke-width="1.5" fill="none" opacity="0.5"/>
+
+            <!-- Person 1 — Leader (center, tallest) -->
+            <!-- Body -->
+            <rect x="198" y="220" width="14" height="36" rx="7" fill="#2a1a5e"/>
+            <!-- Shirt details -->
+            <rect x="200" y="222" width="10" height="20" rx="5" fill="#3d2a7e"/>
+            <!-- Head -->
+            <circle cx="205" cy="210" r="16" fill="#8B6914"/>
+            <!-- Hair -->
+            <path d="M190 210 Q191 196 205 195 Q219 196 220 210" fill="#3a2000"/>
+            <!-- Face details -->
+            <circle cx="200" cy="209" r="2" fill="#5a3800"/>
+            <circle cx="210" cy="209" r="2" fill="#5a3800"/>
+            <path d="M200 215 Q205 219 210 215" stroke="#5a3800" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+            <!-- Arms raised -->
+            <path d="M198 230 L183 218" stroke="#2a1a5e" stroke-width="5" stroke-linecap="round"/>
+            <path d="M212 230 L227 218" stroke="#2a1a5e" stroke-width="5" stroke-linecap="round"/>
+            <!-- Legs -->
+            <path d="M200 256 L196 278" stroke="#1a0e3e" stroke-width="5" stroke-linecap="round"/>
+            <path d="M210 256 L214 278" stroke="#1a0e3e" stroke-width="5" stroke-linecap="round"/>
+            <!-- Shoes -->
+            <ellipse cx="194" cy="279" rx="6" ry="4" fill="#0a0010"/>
+            <ellipse cx="216" cy="279" rx="6" ry="4" fill="#0a0010"/>
+
+            <!-- Person 2 — left, female -->
+            <rect x="120" y="235" width="12" height="32" rx="6" fill="#c44e6e"/>
+            <rect x="122" y="255" width="8" height="24" rx="4" fill="#e87090"/>
+            <circle cx="126" cy="226" r="14" fill="#d4956a"/>
+            <!-- Hair long -->
+            <path d="M113 222 Q114 210 126 209 Q138 210 139 222 Q140 240 138 245 Q130 248 114 244 Q111 238 113 222" fill="#2a1800"/>
+            <circle cx="121" cy="225" r="1.8" fill="#7a4500"/>
+            <circle cx="131" cy="225" r="1.8" fill="#7a4500"/>
+            <path d="M121 231 Q126 235 131 231" stroke="#7a4500" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+            <path d="M120 242 L108 232" stroke="#c44e6e" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M132 242 L140 234" stroke="#c44e6e" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M122 267 L118 285" stroke="#a03050" stroke-width="5" stroke-linecap="round"/>
+            <path d="M130 267 L134 285" stroke="#a03050" stroke-width="5" stroke-linecap="round"/>
+            <ellipse cx="116" cy="286" rx="5" ry="3.5" fill="#3a2050"/>
+            <ellipse cx="136" cy="286" rx="5" ry="3.5" fill="#3a2050"/>
+
+            <!-- Person 3 — right, male -->
+            <rect x="286" y="240" width="12" height="30" rx="6" fill="#2a7ea0"/>
+            <rect x="288" y="242" width="8" height="18" rx="4" fill="#3a9ec0"/>
+            <circle cx="292" cy="231" r="13" fill="#5a3010"/>
+            <path d="M280 229 Q281 218 292 217 Q303 218 304 229" fill="#1a1000"/>
+            <circle cx="288" cy="230" r="1.8" fill="#2a1500"/>
+            <circle cx="296" cy="230" r="1.8" fill="#2a1500"/>
+            <path d="M288 236 Q292 239 296 236" stroke="#2a1500" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+            <path d="M286 248 L276 238" stroke="#2a7ea0" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M298 248 L308 238" stroke="#2a7ea0" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M288 270 L284 288" stroke="#1a5e80" stroke-width="5" stroke-linecap="round"/>
+            <path d="M296 270 L300 288" stroke="#1a5e80" stroke-width="5" stroke-linecap="round"/>
+            <ellipse cx="282" cy="289" rx="5" ry="3.5" fill="#0a2030"/>
+            <ellipse cx="302" cy="289" rx="5" ry="3.5" fill="#0a2030"/>
+
+            <!-- Person 4 — far left, smaller -->
+            <rect x="54" y="262" width="10" height="26" rx="5" fill="#5a9e5a"/>
+            <circle cx="59" cy="254" r="11" fill="#c8a070"/>
+            <path d="M49 252 Q50 244 59 243 Q68 244 69 252" fill="#3a2800"/>
+            <circle cx="56" cy="253" r="1.5" fill="#5a3800"/>
+            <circle cx="63" cy="253" r="1.5" fill="#5a3800"/>
+            <path d="M54 269 L45 262" stroke="#5a9e5a" stroke-width="4" stroke-linecap="round"/>
+            <path d="M64 269 L72 262" stroke="#5a9e5a" stroke-width="4" stroke-linecap="round"/>
+            <path d="M56 288 L53 302" stroke="#3a7e3a" stroke-width="4" stroke-linecap="round"/>
+            <path d="M63 288 L66 302" stroke="#3a7e3a" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="51" cy="303" rx="4.5" ry="3" fill="#1a3010"/>
+            <ellipse cx="68" cy="303" rx="4.5" ry="3" fill="#1a3010"/>
+
+            <!-- Person 5 — far right, smaller -->
+            <rect x="350" y="255" width="10" height="26" rx="5" fill="#9e5a9e"/>
+            <circle cx="355" cy="248" r="11" fill="#b87060"/>
+            <path d="M344 246 Q345 238 355 237 Q365 238 366 246 Q367 260 365 262 Q360 265 345 262 Q342 258 344 246" fill="#1a0a10"/>
+            <circle cx="351" cy="246" r="1.5" fill="#5a2a20"/>
+            <circle cx="359" cy="246" r="1.5" fill="#5a2a20"/>
+            <path d="M350 262 L342 255" stroke="#9e5a9e" stroke-width="4" stroke-linecap="round"/>
+            <path d="M360 262 L368 255" stroke="#9e5a9e" stroke-width="4" stroke-linecap="round"/>
+            <path d="M352 281 L349 296" stroke="#7e3a7e" stroke-width="4" stroke-linecap="round"/>
+            <path d="M359 281 L362 296" stroke="#7e3a7e" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="347" cy="297" rx="4.5" ry="3" fill="#2a1030"/>
+            <ellipse cx="364" cy="297" rx="4.5" ry="3" fill="#2a1030"/>
+
+            <!-- Decorative star/spark above central figure -->
+            <g transform="translate(205, 185)">
+              <line x1="0" y1="-10" x2="0" y2="10" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+              <line x1="-10" y1="0" x2="10" y2="0" stroke="#c9a84c" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+              <line x1="-7" y1="-7" x2="7" y2="7" stroke="#c9a84c" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
+              <line x1="7" y1="-7" x2="-7" y2="7" stroke="#c9a84c" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
+              <circle cx="0" cy="0" r="3" fill="#f0d080"/>
+            </g>
+
+            <!-- Connecting dotted lines between people (community) -->
+            <line x1="132" y1="250" x2="193" y2="238" stroke="#c9a84c" stroke-width="1" stroke-dasharray="4,4" opacity="0.3"/>
+            <line x1="217" y1="238" x2="280" y2="248" stroke="#c9a84c" stroke-width="1" stroke-dasharray="4,4" opacity="0.3"/>
+            <line x1="66" y1="272" x2="115" y2="258" stroke="#c9a84c" stroke-width="1" stroke-dasharray="4,4" opacity="0.25"/>
+            <line x1="298" y1="252" x2="344" y2="258" stroke="#c9a84c" stroke-width="1" stroke-dasharray="4,4" opacity="0.25"/>
+
+            <!-- Ground line -->
+            <line x1="20" y1="310" x2="400" y2="310" stroke="url(#groundLine)" stroke-width="1.5"/>
+
+            <!-- Small floating dots decoration -->
+            <circle cx="160" cy="180" r="3" fill="#c9a84c" opacity="0.5"/>
+            <circle cx="260" cy="170" r="2" fill="#c9a84c" opacity="0.4"/>
+            <circle cx="310" cy="195" r="2.5" fill="#8aacf0" opacity="0.5"/>
+            <circle cx="100" cy="200" r="2" fill="#8aacf0" opacity="0.4"/>
+            <circle cx="360" cy="170" r="3" fill="#c9a84c" opacity="0.35"/>
+          </svg>
+
+          <!-- Floating stat badges -->
+          <div class="about-float-badge b1">
+            <div class="badge-title">Success Rate</div>
+            <div class="badge-number"><span class="green">94%</span></div>
+          </div>
+          <div class="about-float-badge b2">
+            <div class="badge-title">Est. Since</div>
+            <div class="badge-number">2019</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS ROW -->
+    <div class="about-stats" id="about-stats">
+      <div class="stat-chip">
+        <div class="stat-number">10<span>K+</span></div>
+        <div class="stat-label">Active Members</div>
+      </div>
+      <div class="stat-chip">
+        <div class="stat-number">94<span>%</span></div>
+        <div class="stat-label">Goal Achievement</div>
+      </div>
+      <div class="stat-chip">
+        <div class="stat-number">200<span>+</span></div>
+        <div class="stat-label">Expert Coaches</div>
+      </div>
+      <div class="stat-chip">
+        <div class="stat-number">48<span>hrs</span></div>
+        <div class="stat-label">To First Breakthrough</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SCRIPTS ═══════════════════ -->
+<script>
+(function () {
+  /* ── PARTICLE CANVAS ── */
+  const canvas = document.getElementById('particle-canvas');
+  const ctx    = canvas.getContext('2d');
+  let W, H, particles = [];
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  const COLORS = [
+    'rgba(201,168,76,', 'rgba(240,208,128,',
+    'rgba(100,140,255,', 'rgba(160,180,255,'
+  ];
+
+  for (let i = 0; i < 110; i++) {
+    const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+    particles.push({
+      x: Math.random() * 1400,
+      y: Math.random() * 900,
+      r: Math.random() * 1.8 + 0.3,
+      dx: (Math.random() - 0.5) * 0.35,
+      dy: -(Math.random() * 0.4 + 0.1),
+      alpha: Math.random() * 0.5 + 0.1,
+      color
+    });
+  }
+
+  function drawParticles() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x % W, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color + p.alpha + ')';
+      ctx.fill();
+      p.x += p.dx;
+      p.y += p.dy;
+      if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+    });
+    requestAnimationFrame(drawParticles);
+  }
+  drawParticles();
+
+  /* ── MOUSE PARALLAX ── */
+  let mouseX = 0, mouseY = 0;
+  let currX  = 0, currY  = 0;
+  const heroRight = document.getElementById('hero-right');
+
+  window.addEventListener('mousemove', e => {
+    mouseX = (e.clientX / window.innerWidth  - 0.5) * 2;
+    mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+  });
+
+  const heroSection = document.getElementById('hero');
+
+  function parallaxTick() {
+    if (!heroSection || heroSection.getBoundingClientRect().bottom < 0) {
+      requestAnimationFrame(parallaxTick);
+      return;
+    }
+    currX += (mouseX - currX) * 0.06;
+    currY += (mouseY - currY) * 0.06;
+    if (heroRight) {
+      heroRight.style.transform = `translate(${currX * 14}px, ${currY * 10}px)`;
+    }
+    const cards = document.querySelectorAll('.glass-card');
+    cards.forEach((card, i) => {
+      const depth = (i + 1) * 0.8;
+      card.style.marginLeft = `${currX * depth * 8}px`;
+      card.style.marginTop  = `${currY * depth * 6}px`;
+    });
+    requestAnimationFrame(parallaxTick);
+  }
+  parallaxTick();
+
+  /* ── NAV STATE ── */
+  const nav       = document.getElementById('main-nav');
+  const heroEl    = document.getElementById('hero');
+  const aboutEl   = document.getElementById('about');
+  const navLinks  = document.querySelectorAll('.nav-links [data-section]');
+
+  function updateNav() {
+    const scrollY    = window.scrollY;
+    const heroH      = heroEl ? heroEl.offsetHeight : 0;
+    const isOnAbout  = scrollY >= heroH - 80;
+
+    if (isOnAbout) {
+      nav.classList.remove('scrolled');
+      nav.classList.add('on-about');
+    } else {
+      nav.classList.remove('on-about');
+      if (scrollY > 60) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    }
+
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.dataset.section === 'hero'  && !isOnAbout) link.classList.add('active');
+      if (link.dataset.section === 'about' && isOnAbout)  link.classList.add('active');
+    });
+  }
+
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+
+  /* ── ABOUT CARD INTERSECTION ── */
+  const aboutCard  = document.getElementById('about-card');
+  const aboutStats = document.getElementById('about-stats');
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        if (entry.target === aboutCard) {
+          setTimeout(() => aboutStats && aboutStats.classList.add('visible'), 600);
+        }
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  if (aboutCard)  io.observe(aboutCard);
+  if (aboutStats) io.observe(aboutStats);
+
+  /* ── HAMBURGER MENU ── */
+  const hamburger  = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

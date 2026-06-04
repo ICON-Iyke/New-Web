@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — THE CLIMB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C96A;
+      --midnight: #0A0E1A;
+      --navy: #0D1B3E;
+      --peach-start: #FFD4B8;
+      --peach-mid: #FBBF9A;
+      --sky-mid: #C5D8F6;
+      --sky-end: #A8C5F0;
+      --cream: #FFF8F2;
+      --text-dark: #1A1A2E;
+      --text-body: #3D3D5C;
+      --text-muted: #7A7A9A;
+      --card-bg: rgba(255,255,255,0.96);
+      --shadow-lg: 0 32px 80px rgba(180,120,80,0.18), 0 8px 24px rgba(0,0,0,0.10);
+      --shadow-card: 0 20px 60px rgba(150,100,60,0.14), 0 4px 16px rgba(0,0,0,0.07);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: linear-gradient(135deg,
+        #FFE8D6 0%,
+        #FFDCC6 15%,
+        #FFD0B0 25%,
+        #F5C8A8 35%,
+        #E8CABC 45%,
+        #D4C8D8 55%,
+        #C0C8E8 65%,
+        #AABFE0 75%,
+        #94B2D8 85%,
+        #82A8D0 100%
+      );
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ─── BACKGROUND ORGANIC SHAPES ─── */
+    .bg-shapes {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .bg-shape {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.35;
+    }
+    .bg-shape-1 {
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, #FFB899 0%, transparent 70%);
+      top: -200px; left: -200px;
+      animation: driftShape1 18s ease-in-out infinite alternate;
+    }
+    .bg-shape-2 {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, #B8CCF0 0%, transparent 70%);
+      bottom: -150px; right: -100px;
+      animation: driftShape2 22s ease-in-out infinite alternate;
+    }
+    .bg-shape-3 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, #F5D5A0 0%, transparent 70%);
+      top: 40%; left: 40%;
+      animation: driftShape3 15s ease-in-out infinite alternate;
+    }
+    .bg-shape-4 {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, #C8B4E8 0%, transparent 70%);
+      top: 20%; right: 15%;
+      animation: driftShape4 20s ease-in-out infinite alternate;
+    }
+    @keyframes driftShape1 { from { transform: translate(0,0) scale(1); } to { transform: translate(80px,60px) scale(1.15); } }
+    @keyframes driftShape2 { from { transform: translate(0,0) scale(1); } to { transform: translate(-60px,-80px) scale(1.1); } }
+    @keyframes driftShape3 { from { transform: translate(0,0) scale(1); } to { transform: translate(40px,-50px) scale(0.9); } }
+    @keyframes driftShape4 { from { transform: translate(0,0) scale(1); } to { transform: translate(-30px,40px) scale(1.2); } }
+
+    /* Decorative dots pattern */
+    .dots-pattern {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: radial-gradient(circle, rgba(100,80,60,0.08) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    /* ─── NAVIGATION ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 72px;
+      background: rgba(255,255,255,0.72);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid rgba(255,255,255,0.5);
+      box-shadow: 0 4px 24px rgba(150,100,60,0.08);
+      animation: navSlideDown 0.7s cubic-bezier(0.23,1,0.32,1) both;
+    }
+    @keyframes navSlideDown { from { transform: translateY(-100%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: 0.25em;
+      color: var(--text-dark);
+      text-decoration: none;
+      position: relative;
+    }
+    .nav-logo span {
+      color: var(--gold);
+    }
+    .nav-logo::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0; right: 0;
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-body);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0; right: 0;
+      height: 1.5px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s cubic-bezier(0.23,1,0.32,1);
+    }
+    .nav-links a:hover { color: var(--text-dark); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-links a.active {
+      color: var(--gold);
+    }
+    .nav-links a.active::after { transform: scaleX(1); }
+
+    .nav-cta {
+      background: linear-gradient(135deg, #1A1A2E 0%, #0D1B3E 100%);
+      color: #fff !important;
+      padding: 0.55rem 1.5rem;
+      border-radius: 50px;
+      font-size: 0.75rem !important;
+      letter-spacing: 0.14em;
+      font-weight: 700 !important;
+      transition: all 0.3s !important;
+      border: 1px solid rgba(201,168,76,0.3);
+      box-shadow: 0 4px 16px rgba(10,14,26,0.2);
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover {
+      background: linear-gradient(135deg, #C9A84C 0%, #E8C96A 100%) !important;
+      color: var(--midnight) !important;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(201,168,76,0.35) !important;
+    }
+
+    /* ─── MAIN CONTENT ─── */
+    main {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 5% 60px;
+    }
+
+    /* ─── ABOUT CARD ─── */
+    .about-card {
+      background: var(--card-bg);
+      border-radius: 32px;
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-width: 1180px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+      position: relative;
+      opacity: 0;
+      transform: translateY(40px);
+      animation: cardReveal 1s cubic-bezier(0.23,1,0.32,1) 0.3s both;
+      border: 1px solid rgba(255,255,255,0.9);
+    }
+    @keyframes cardReveal {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Card decorative corner accents */
+    .about-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 160px; height: 160px;
+      background: linear-gradient(135deg, rgba(255,180,120,0.12) 0%, transparent 60%);
+      border-radius: 32px 0 0 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .about-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 200px; height: 200px;
+      background: linear-gradient(315deg, rgba(140,180,240,0.10) 0%, transparent 60%);
+      border-radius: 0 0 32px 32px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ─── LEFT CONTENT PANEL ─── */
+    .content-panel {
+      padding: 70px 56px 70px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, rgba(201,168,76,0.12) 0%, rgba(255,180,100,0.08) 100%);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 50px;
+      padding: 0.4rem 1rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #A07830;
+      margin-bottom: 1.6rem;
+      width: fit-content;
+      opacity: 0;
+      animation: fadeSlideUp 0.7s cubic-bezier(0.23,1,0.32,1) 0.7s both;
+    }
+    .eyebrow-tag .dot {
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.5;transform:scale(0.7);} }
+
+    .about-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: clamp(2.4rem, 3.5vw, 3.2rem);
+      line-height: 1.08;
+      color: var(--text-dark);
+      letter-spacing: -0.01em;
+      margin-bottom: 0.3rem;
+      opacity: 0;
+      animation: fadeSlideUp 0.8s cubic-bezier(0.23,1,0.32,1) 0.85s both;
+    }
+    .about-heading .highlight {
+      font-style: italic;
+      background: linear-gradient(135deg, #C9A84C 0%, #E8A860 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .heading-divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold) 0%, rgba(201,168,76,0.2) 100%);
+      border-radius: 2px;
+      margin: 1.4rem 0;
+      opacity: 0;
+      animation: expandLine 0.8s cubic-bezier(0.23,1,0.32,1) 1.05s both;
+    }
+    @keyframes expandLine { from { width: 0; opacity: 0; } to { width: 60px; opacity: 1; } }
+
+    .about-description {
+      font-size: 0.95rem;
+      font-weight: 400;
+      line-height: 1.85;
+      color: var(--text-body);
+      margin-bottom: 0.9rem;
+      opacity: 0;
+      animation: fadeSlideUp 0.8s cubic-bezier(0.23,1,0.32,1) 1.15s both;
+    }
+    .about-description strong {
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    .about-description-2 {
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: var(--text-muted);
+      margin-bottom: 2.4rem;
+      opacity: 0;
+      animation: fadeSlideUp 0.8s cubic-bezier(0.23,1,0.32,1) 1.25s both;
+    }
+
+    /* Pillars list */
+    .pillars-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 2.4rem;
+      opacity: 0;
+      animation: fadeSlideUp 0.8s cubic-bezier(0.23,1,0.32,1) 1.35s both;
+    }
+    .pillar-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-body);
+    }
+    .pillar-icon {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+    .pillar-icon.gold { background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.08)); border: 1px solid rgba(201,168,76,0.3); color: #9A7020; }
+    .pillar-icon.peach { background: linear-gradient(135deg, rgba(255,160,100,0.15), rgba(255,160,100,0.08)); border: 1px solid rgba(255,160,100,0.3); color: #B06030; }
+    .pillar-icon.blue { background: linear-gradient(135deg, rgba(100,150,220,0.15), rgba(100,150,220,0.08)); border: 1px solid rgba(100,150,220,0.3); color: #4060A0; }
+
+    /* CTA Buttons */
+    .cta-group {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeSlideUp 0.8s cubic-bezier(0.23,1,0.32,1) 1.5s both;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #1A1A2E 0%, #0D1B3E 100%);
+      color: #fff;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.23,1,0.32,1);
+      box-shadow: 0 8px 28px rgba(10,14,26,0.25), 0 2px 8px rgba(0,0,0,0.12);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(201,168,76,0.15) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 40px rgba(10,14,26,0.3), 0 4px 16px rgba(0,0,0,0.15);
+    }
+    .btn-primary:hover::before { opacity: 1; }
+
+    .btn-secondary {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0.85rem 0;
+      transition: all 0.3s;
+    }
+    .btn-secondary .arrow-icon {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(201,168,76,0.18), rgba(255,160,100,0.12));
+      border: 1px solid rgba(201,168,76,0.25);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.3s;
+    }
+    .btn-secondary:hover { color: var(--text-dark); }
+    .btn-secondary:hover .arrow-icon { transform: translateX(4px); background: linear-gradient(135deg, rgba(201,168,76,0.3), rgba(255,160,100,0.2)); }
+
+    /* ─── RIGHT ILLUSTRATION PANEL ─── */
+    .illustration-panel {
+      position: relative;
+      background: linear-gradient(135deg,
+        #FFF4EC 0%,
+        #FFEEE0 30%,
+        #F0E8F8 65%,
+        #E0EEFF 100%
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 50px 40px;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    /* Organic blob in illustration panel */
+    .panel-blob-1 {
+      position: absolute;
+      width: 320px; height: 320px;
+      border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+      background: linear-gradient(135deg, rgba(255,180,120,0.25) 0%, rgba(255,200,150,0.15) 100%);
+      top: -60px; right: -60px;
+      animation: blobMorph1 12s ease-in-out infinite;
+    }
+    .panel-blob-2 {
+      position: absolute;
+      width: 280px; height: 280px;
+      border-radius: 40% 60% 45% 55% / 60% 40% 60% 40%;
+      background: linear-gradient(225deg, rgba(140,170,240,0.2) 0%, rgba(160,190,255,0.12) 100%);
+      bottom: -50px; left: -40px;
+      animation: blobMorph2 16s ease-in-out infinite;
+    }
+    @keyframes blobMorph1 {
+      0%,100%{border-radius:60% 40% 55% 45% / 50% 60% 40% 50%;}
+      33%{border-radius:45% 55% 40% 60% / 60% 40% 55% 45%;}
+      66%{border-radius:55% 45% 60% 40% / 40% 55% 45% 60%;}
+    }
+    @keyframes blobMorph2 {
+      0%,100%{border-radius:40% 60% 45% 55% / 60% 40% 60% 40%;}
+      33%{border-radius:55% 45% 60% 40% / 40% 60% 40% 60%;}
+      66%{border-radius:60% 40% 50% 50% / 50% 55% 45% 55%;}
+    }
+
+    .illustration-wrapper {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 460px;
+      opacity: 0;
+      animation: illustrationReveal 1s cubic-bezier(0.23,1,0.32,1) 0.9s both;
+    }
+    @keyframes illustrationReveal {
+      from { opacity: 0; transform: translateX(30px) scale(0.97); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    /* ─── STAT BADGES (floating) ─── */
+    .stat-badge {
+      position: absolute;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 0.75rem 1.1rem;
+      box-shadow: 0 8px 32px rgba(150,100,60,0.14), 0 2px 8px rgba(0,0,0,0.08);
+      border: 1px solid rgba(255,255,255,0.9);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      opacity: 0;
+    }
+    .stat-badge-1 {
+      top: 18%; left: -20px;
+      animation: badgeFloat1 6s ease-in-out infinite, badgeFadeIn 0.8s cubic-bezier(0.23,1,0.32,1) 1.4s both;
+    }
+    .stat-badge-2 {
+      bottom: 22%; right: -15px;
+      animation: badgeFloat2 7s ease-in-out infinite, badgeFadeIn 0.8s cubic-bezier(0.23,1,0.32,1) 1.6s both;
+    }
+    .stat-badge-3 {
+      bottom: 5%; left: 5%;
+      animation: badgeFloat3 8s ease-in-out infinite, badgeFadeIn 0.8s cubic-bezier(0.23,1,0.32,1) 1.8s both;
+    }
+    @keyframes badgeFadeIn { to { opacity: 1; } }
+    @keyframes badgeFloat1 { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);} }
+    @keyframes badgeFloat2 { 0%,100%{transform:translateY(0) rotate(-1deg);} 50%{transform:translateY(-10px) rotate(1deg);} }
+    @keyframes badgeFloat3 { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);} }
+
+    .badge-icon-wrap {
+      width: 32px; height: 32px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .badge-icon-wrap.gold { background: linear-gradient(135deg, #F5D070, #E8B840); }
+    .badge-icon-wrap.green { background: linear-gradient(135deg, #80E0A0, #40C060); }
+    .badge-icon-wrap.blue { background: linear-gradient(135deg, #80B0F0, #4080D0); }
+
+    .badge-text { display: flex; flex-direction: column; gap: 0.1rem; }
+    .badge-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      line-height: 1;
+    }
+    .badge-value {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.2;
+    }
+
+    /* ─── VALUES ROW (below card) ─── */
+    .values-row {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 1180px;
+      margin-top: 2rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      opacity: 0;
+      animation: fadeSlideUp 0.9s cubic-bezier(0.23,1,0.32,1) 1.8s both;
+    }
+    .value-card {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(16px);
+      border-radius: 18px;
+      padding: 1.4rem 1.2rem;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.85);
+      box-shadow: 0 4px 20px rgba(150,100,60,0.08);
+      transition: all 0.35s cubic-bezier(0.23,1,0.32,1);
+      cursor: default;
+    }
+    .value-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(150,100,60,0.14);
+      background: rgba(255,255,255,0.88);
+    }
+    .value-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #C9A84C, #E8A860);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+      margin-bottom: 0.3rem;
+    }
+    .value-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .value-sublabel {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+      opacity: 0.75;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── SVG PEOPLE ILLUSTRATION STYLES ─── */
+    .people-svg { width: 100%; height: auto; }
+
+    /* ─── FOOTER NOTE ─── */
+    .footer-note {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.72rem;
+      color: rgba(60,50,40,0.45);
+      letter-spacing: 0.06em;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .about-card { grid-template-columns: 1fr; }
+      .content-panel { padding: 50px 40px; }
+      .illustration-panel { padding: 40px; min-height: 400px; }
+      .values-row { grid-template-columns: repeat(2, 1fr); }
+      .stat-badge-1 { left: 10px; }
+      .stat-badge-2 { right: 10px; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .content-panel { padding: 36px 28px; }
+      .illustration-panel { padding: 30px 24px; }
+      .values-row { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+      .about-heading { font-size: 2rem; }
+      nav { padding: 0 4%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background elements -->
+  <div class="bg-shapes">
+    <div class="bg-shape bg-shape-1"></div>
+    <div class="bg-shape bg-shape-2"></div>
+    <div class="bg-shape bg-shape-3"></div>
+    <div class="bg-shape bg-shape-4"></div>
+  </div>
+  <div class="dots-pattern"></div>
+
+  <!-- ─── NAVIGATION ─── -->
+  <nav>
+    <a href="#" class="nav-logo">THE&nbsp;<span>CLIMB</span></a>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#" class="active">About</a></li>
+      <li><a href="#">Coaching</a></li>
+      <li><a href="#">Success Stories</a></li>
+      <li><a href="#">Community</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><a href="#" class="nav-cta">Join Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- ─── MAIN ─── -->
+  <main>
+    <div style="width:100%;max-width:1180px;display:flex;flex-direction:column;gap:0;">
+
+      <!-- ABOUT CARD -->
+      <div class="about-card">
+
+        <!-- LEFT: CONTENT PANEL -->
+        <div class="content-panel">
+
+          <div class="eyebrow-tag">
+            <div class="dot"></div>
+            Our Story &amp; Mission
+          </div>
+
+          <h1 class="about-heading">
+            ABOUT<br /><span class="highlight">THE CLIMB</span>
+          </h1>
+          <div class="heading-divider"></div>
+
+          <p class="about-description">
+            <strong>THE CLIMB</strong> was founded on a single unbreakable belief &mdash;
+            every person carries untapped potential waiting to be unleashed. We exist to build
+            the bridge between who you are today and the extraordinary version of yourself
+            you were always meant to become.
+          </p>
+          <p class="about-description-2">
+            Through world-class coaching, structured growth frameworks, and a community of
+            10,000+ driven individuals, we provide the tools, accountability, and inspiration
+            you need to ascend without limits. Because the summit isn't a place &mdash;
+            it's a mindset.
+          </p>
+
+          <div class="pillars-list">
+            <div class="pillar-item">
+              <div class="pillar-icon gold">01</div>
+              <span>Discipline-driven personal growth programs built for real results</span>
+            </div>
+            <div class="pillar-item">
+              <div class="pillar-icon peach">02</div>
+              <span>Expert coaches committed to your unique transformation journey</span>
+            </div>
+            <div class="pillar-item">
+              <div class="pillar-icon blue">03</div>
+              <span>A vibrant global community of achievers, dreamers, and leaders</span>
+            </div>
+          </div>
+
+          <div class="cta-group">
+            <a href="#" class="btn-primary">Start Your Climb</a>
+            <a href="#" class="btn-secondary">
+              <span>Meet the Team</span>
+              <div class="arrow-icon">
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                  <path d="M2 5h6M5.5 2.5L8 5l-2.5 2.5" stroke="#9A7020" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </a>
+          </div>
+
+        </div>
+
+        <!-- RIGHT: ILLUSTRATION PANEL -->
+        <div class="illustration-panel">
+          <div class="panel-blob-1"></div>
+          <div class="panel-blob-2"></div>
+
+          <!-- Floating stat badges -->
+          <div class="stat-badge stat-badge-1">
+            <div class="badge-icon-wrap gold">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8 2l1.5 3 3.5.5-2.5 2.5.6 3.5L8 10l-3.1 1.5.6-3.5L3 5.5l3.5-.5L8 2z" fill="#fff"/>
+              </svg>
+            </div>
+            <div class="badge-text">
+              <span class="badge-label">Success Rate</span>
+              <span class="badge-value">Goals +85%</span>
+            </div>
+          </div>
+
+          <div class="stat-badge stat-badge-2">
+            <div class="badge-icon-wrap green">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3 11l3-4 3 2 4-6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="badge-text">
+              <span class="badge-label">Community</span>
+              <span class="badge-value">10,000+ Active</span>
+            </div>
+          </div>
+
+          <div class="stat-badge stat-badge-3">
+            <div class="badge-icon-wrap blue">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <circle cx="8" cy="6" r="2.5" stroke="#fff" stroke-width="1.5"/>
+                <path d="M3 13c0-2.8 2.2-4.5 5-4.5s5 1.7 5 4.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="badge-text">
+              <span class="badge-label">Founded</span>
+              <span class="badge-value">2021 &middot; Global</span>
+            </div>
+          </div>
+
+          <!-- PEOPLE ILLUSTRATION (Pure SVG) -->
+          <div class="illustration-wrapper">
+            <svg class="people-svg" viewBox="0 0 460 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+              <!-- BACKGROUND PLATFORM / STAGE -->
+              <ellipse cx="230" cy="370" rx="200" ry="18" fill="rgba(180,140,100,0.12)"/>
+
+              <!-- Abstract growth arc lines -->
+              <path d="M30 320 Q115 180 230 140 Q345 100 420 60" stroke="rgba(201,168,76,0.25)" stroke-width="2" stroke-dasharray="8 6"/>
+              <path d="M30 340 Q120 210 230 175 Q340 140 420 100" stroke="rgba(140,170,240,0.2)" stroke-width="1.5" stroke-dasharray="6 8"/>
+
+              <!-- Arrow of growth (bottom left) -->
+              <path d="M50 360 L80 310 L85 325 M80 310 L95 322" stroke="rgba(201,168,76,0.45)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- Stars / sparkle elements -->
+              <g opacity="0.7">
+                <path d="M380 55l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7z" fill="#F5C860" opacity="0.6">
+                  <animateTransform attributeName="transform" type="scale" values="1;1.3;1" dur="3s" repeatCount="indefinite" additive="sum"/>
+                </path>
+                <path d="M55 80l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5z" fill="#8BA8E0" opacity="0.5">
+                  <animateTransform attributeName="transform" type="scale" values="1;1.4;1" dur="4s" repeatCount="indefinite" additive="sum"/>
+                </path>
+                <path d="M415 200l2 4 4 2-4 2-2 4-2-4-4-2 4-2 2-4z" fill="#F5A878" opacity="0.5"/>
+                <path d="M90 290l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5 1.5-3.5z" fill="#C9A84C" opacity="0.4"/>
+              </g>
+
+              <!-- ─── PERSON 1: Leader (Center, tallest) ─── -->
+              <!-- Body: dark navy suit -->
+              <rect x="196" y="240" width="68" height="110" rx="14" fill="#1A2340"/>
+              <!-- Tie accent -->
+              <path d="M228 248 L232 260 L228 280 L224 260 Z" fill="#C9A84C"/>
+              <!-- Shirt collar -->
+              <path d="M218 248 L228 258 L238 248" stroke="#fff" stroke-width="2" fill="none"/>
+              <!-- Arms -->
+              <path d="M196 262 Q170 268 168 280 Q168 295 180 295" stroke="#1A2340" stroke-width="18" stroke-linecap="round" fill="none"/>
+              <path d="M264 262 Q290 268 292 280 Q292 295 280 295" stroke="#1A2340" stroke-width="18" stroke-linecap="round" fill="none"/>
+              <!-- Right hand holding up (triumphant) -->
+              <path d="M264 255 Q295 230 300 215" stroke="#1A2340" stroke-width="16" stroke-linecap="round" fill="none"/>
+              <!-- Fist/hand at top -->
+              <ellipse cx="302" cy="210" rx="10" ry="8" fill="#D4956A"/>
+              <!-- Raised arm trophy-like accent -->
+              <path d="M302 210 L310 190" stroke="#C9A84C" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="312" cy="186" r="6" fill="#F5C860" opacity="0.9">
+                <animate attributeName="opacity" values="0.9;0.4;0.9" dur="2s" repeatCount="indefinite"/>
+              </circle>
+              <!-- Neck -->
+              <rect x="221" y="225" width="18" height="20" rx="6" fill="#C8885C"/>
+              <!-- Head -->
+              <ellipse cx="230" cy="215" rx="22" ry="24" fill="#D4956A"/>
+              <!-- Hair (short, dark) -->
+              <path d="M208 210 Q210 190 230 188 Q250 190 252 210" fill="#2A1A10"/>
+              <!-- Face details -->
+              <circle cx="223" cy="213" r="2.5" fill="#5A3A20"/>
+              <circle cx="237" cy="213" r="2.5" fill="#5A3A20"/>
+              <path d="M223 222 Q230 227 237 222" stroke="#8B5020" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+              <!-- Confident smile line -->
+              <path d="M220 219 Q230 225 240 219" stroke="#C07040" stroke-width="1" fill="none" opacity="0.5"/>
+
+              <!-- ─── PERSON 2: Woman (Left, slightly shorter) ─── -->
+              <!-- Body: warm coral blazer -->
+              <rect x="110" y="265" width="58" height="100" rx="12" fill="#E87060"/>
+              <!-- Lapels -->
+              <path d="M122 272 L138 282 L122 285 Z" fill="#C05040"/>
+              <path d="M168 272 L152 282 L168 285 Z" fill="#C05040"/>
+              <!-- Blouse peek -->
+              <path d="M130 270 L138 278 L146 270" fill="#FFF0E8" stroke="none"/>
+              <!-- Arms -->
+              <path d="M110 280 Q88 285 85 298 Q84 310 94 312" stroke="#E87060" stroke-width="16" stroke-linecap="round" fill="none"/>
+              <path d="M168 280 Q185 275 190 265" stroke="#E87060" stroke-width="15" stroke-linecap="round" fill="none"/>
+              <!-- Left hand (open, welcoming gesture) -->
+              <ellipse cx="192" cy="263" rx="9" ry="7" fill="#C8885C"/>
+              <!-- Neck -->
+              <rect x="131" y="250" width="16" height="18" rx="5" fill="#C8885C"/>
+              <!-- Head -->
+              <ellipse cx="139" cy="240" rx="21" ry="23" fill="#D49070"/>
+              <!-- Hair (medium, flowing) -->
+              <path d="M118 238 Q119 215 139 213 Q160 213 162 236" fill="#3A1A08"/>
+              <path d="M118 238 Q114 255 120 262" stroke="#3A1A08" stroke-width="8" stroke-linecap="round" fill="none"/>
+              <path d="M162 236 Q166 252 162 260" stroke="#3A1A08" stroke-width="7" stroke-linecap="round" fill="none"/>
+              <!-- Face -->
+              <circle cx="133" cy="239" r="2.2" fill="#4A2A12"/>
+              <circle cx="145" cy="239" r="2.2" fill="#4A2A12"/>
+              <path d="M133 247 Q139 252 145 247" stroke="#8B4020" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+              <!-- Earring accent -->
+              <circle cx="118" cy="242" r="3" fill="#F5C860"/>
+
+              <!-- ─── PERSON 3: Man (Right, athletic) ─── -->
+              <!-- Body: teal/blue athletic top -->
+              <rect x="292" y="262" width="58" height="102" rx="12" fill="#3A6880"/>
+              <!-- Stripe detail -->
+              <rect x="292" y="278" width="58" height="6" rx="3" fill="rgba(255,255,255,0.15)"/>
+              <!-- Arms -->
+              <path d="M350 278 Q372 272 378 285 Q380 300 370 304" stroke="#3A6880" stroke-width="16" stroke-linecap="round" fill="none"/>
+              <path d="M292 278 Q268 285 264 298" stroke="#3A6880" stroke-width="16" stroke-linecap="round" fill="none"/>
+              <!-- Left hand thumbs up -->
+              <ellipse cx="264" cy="300" rx="9" ry="7" fill="#B87050"/>
+              <path d="M260 298 Q264 290 268 298" stroke="#B87050" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <!-- Neck -->
+              <rect x="311" y="247" width="16" height="18" rx="5" fill="#B87050"/>
+              <!-- Head -->
+              <ellipse cx="319" cy="237" rx="21" ry="22" fill="#C07A48"/>
+              <!-- Hair (short fade) -->
+              <path d="M298 232 Q299 213 319 211 Q339 213 340 232" fill="#1A0C04"/>
+              <!-- Face -->
+              <circle cx="313" cy="236" r="2.2" fill="#3A1804"/>
+              <circle cx="325" cy="236" r="2.2" fill="#3A1804"/>
+              <path d="M313 244 Q319 249 325 244" stroke="#6A3010" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+
+              <!-- ─── PERSON 4: Short figure (far left, youth) ─── -->
+              <rect x="40" y="295" width="48" height="80" rx="10" fill="#8B6BD0"/>
+              <!-- Stripe -->
+              <path d="M50 302 L78 302" stroke="rgba(255,255,255,0.3)" stroke-width="3" stroke-linecap="round"/>
+              <path d="M44 308 L52 308" stroke="rgba(255,255,255,0.2)" stroke-width="2" stroke-linecap="round"/>
+              <!-- Arm raised high (excited) -->
+              <path d="M40 308 Q20 285 22 268" stroke="#8B6BD0" stroke-width="14" stroke-linecap="round" fill="none"/>
+              <ellipse cx="21" cy="264" rx="8" ry="7" fill="#C8A088"/>
+              <!-- Arm down -->
+              <path d="M88 308 Q102 315 100 328" stroke="#8B6BD0" stroke-width="14" stroke-linecap="round" fill="none"/>
+              <!-- Neck -->
+              <rect x="57" y="280" width="14" height="16" rx="4" fill="#C8A088"/>
+              <!-- Head -->
+              <ellipse cx="64" cy="271" rx="19" ry="20" fill="#D4A878"/>
+              <!-- Hair (curly) -->
+              <path d="M45 267 Q46 249 64 248 Q82 249 83 267" fill="#2A1408"/>
+              <path d="M45 267 Q42 258 48 260" stroke="#2A1408" stroke-width="5" fill="none"/>
+              <!-- Face -->
+              <circle cx="58" cy="271" r="2" fill="#3A1804"/>
+              <circle cx="70" cy="271" r="2" fill="#3A1804"/>
+              <path d="M58 278 Q64 283 70 278" stroke="#804020" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+
+              <!-- ─── PERSON 5: Far right, professional woman ─── -->
+              <rect x="372" y="285" width="52" height="90" rx="11" fill="#4A8060"/>
+              <!-- Blazer detail -->
+              <path d="M382 292 L396 300 L382 303 Z" fill="#306040"/>
+              <path d="M424 292 L410 300 L424 303 Z" fill="#306040"/>
+              <!-- Arm with clipboard/tablet gesture -->
+              <path d="M424 298 Q445 292 450 278" stroke="#4A8060" stroke-width="14" stroke-linecap="round" fill="none"/>
+              <!-- Tablet/document shape in hand -->
+              <rect x="445" y="265" width="18" height="24" rx="4" fill="#E0E8F8" opacity="0.9"/>
+              <line x1="448" y1="272" x2="460" y2="272" stroke="#8888AA" stroke-width="1.5"/>
+              <line x1="448" y1="277" x2="460" y2="277" stroke="#8888AA" stroke-width="1.5"/>
+              <line x1="448" y1="282" x2="455" y2="282" stroke="#8888AA" stroke-width="1.5"/>
+              <!-- Left arm -->
+              <path d="M372 298 Q358 305 355 318" stroke="#4A8060" stroke-width="13" stroke-linecap="round" fill="none"/>
+              <!-- Neck -->
+              <rect x="391" y="270" width="15" height="17" rx="5" fill="#B87860"/>
+              <!-- Head -->
+              <ellipse cx="398" cy="260" rx="20" ry="21" fill="#C88868"/>
+              <!-- Hair (bun/updo) -->
+              <path d="M378 257 Q379 238 398 236 Q417 238 418 257" fill="#1A0C08"/>
+              <ellipse cx="398" cy="234" rx="8" ry="6" fill="#1A0C08"/>
+              <!-- Face -->
+              <circle cx="392" cy="259" r="2" fill="#3A1808"/>
+              <circle cx="404" cy="259" r="2" fill="#3A1808"/>
+              <path d="M392 267 Q398 272 404 267" stroke="#6A3015" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+              <!-- Glasses -->
+              <rect x="387" y="255" width="9" height="7" rx="3" stroke="#3A2A18" stroke-width="1.2" fill="rgba(200,220,255,0.2)"/>
+              <rect x="400" y="255" width="9" height="7" rx="3" stroke="#3A2A18" stroke-width="1.2" fill="rgba(200,220,255,0.2)"/>
+              <line x1="396" y1="258" x2="400" y2="258" stroke="#3A2A18" stroke-width="1.2"/>
+
+              <!-- ─── GROUND PLATFORM ─── -->
+              <rect x="30" y="362" width="400" height="12" rx="6" fill="url(#groundGrad)" opacity="0.6"/>
+
+              <!-- Connection lines between people (subtle) -->
+              <path d="M110 320 Q80 335 88 362" stroke="rgba(201,168,76,0.12)" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+              <path d="M168 330 Q196 345 196 362" stroke="rgba(201,168,76,0.12)" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+              <path d="M264 340 Q230 355 230 362" stroke="rgba(201,168,76,0.12)" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+              <path d="M292 332 Q264 345 264 362" stroke="rgba(201,168,76,0.12)" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+              <path d="M350 325 Q372 340 370 362" stroke="rgba(201,168,76,0.12)" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+
+              <!-- Abstract upward chart / growth visual -->
+              <g opacity="0.35" transform="translate(0, 0)">
+                <path d="M60 355 L100 330 L140 340 L180 310 L220 295 L260 305 L300 280 L340 265 L380 255 L420 240" stroke="#C9A84C" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="420" cy="240" r="4" fill="#C9A84C"/>
+              </g>
+
+              <!-- TOP DECORATION: "CLIMB" word art -->
+              <text x="230" y="38" font-family="Georgia, serif" font-size="11" font-weight="bold" letter-spacing="12" text-anchor="middle" fill="rgba(150,110,60,0.22)" text-transform="uppercase">THE CLIMB</text>
+
+              <!-- Small motivational text beneath -->
+              <text x="230" y="398" font-family="Georgia, serif" font-size="9" font-style="italic" text-anchor="middle" fill="rgba(100,80,60,0.4)">Building leaders. Shaping futures. Together.</text>
+
+              <defs>
+                <linearGradient id="groundGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="transparent"/>
+                  <stop offset="20%" stop-color="#C9A84C"/>
+                  <stop offset="80%" stop-color="#8BAAD0"/>
+                  <stop offset="100%" stop-color="transparent"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── VALUES ROW ─── -->
+      <div class="values-row">
+        <div class="value-card">
+          <div class="value-num">10K+</div>
+          <div class="value-label">Active Members</div>
+          <div class="value-sublabel">Growing every day</div>
+        </div>
+        <div class="value-card">
+          <div class="value-num">85%</div>
+          <div class="value-label">Goal Achievement</div>
+          <div class="value-sublabel">Measured outcomes</div>
+        </div>
+        <div class="value-card">
+          <div class="value-num">200+</div>
+          <div class="value-label">Expert Coaches</div>
+          <div class="value-sublabel">World-class guidance</div>
+        </div>
+        <div class="value-card">
+          <div class="value-num">4.9</div>
+          <div class="value-label">Member Rating</div>
+          <div class="value-sublabel">Out of 5.0 stars</div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <div class="footer-note">
+    &copy; 2025 THE CLIMB &mdash; All Rights Reserved &middot; Built for Achievers
+  </div>
+
+  <script>
+    // ─── MOUSE PARALLAX ───
+    let mouseX = 0, mouseY = 0;
+    let targetX = 0, targetY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+    });
+
+    function lerpParallax() {
+      targetX += (mouseX - targetX) * 0.06;
+      targetY += (mouseY - targetY) * 0.06;
+
+      const bgShapes = document.querySelectorAll('.bg-shape');
+      bgShapes.forEach((shape, i) => {
+        const depth = (i + 1) * 12;
+        shape.style.transform = `translate(${targetX * depth}px, ${targetY * depth}px)`;
+      });
+
+      const illustrationWrapper = document.querySelector('.illustration-wrapper');
+      if (illustrationWrapper) {
+        illustrationWrapper.style.transform = `translate(${targetX * 8}px, ${targetY * 6}px)`;
+      }
+
+      const badges = document.querySelectorAll('.stat-badge');
+      badges.forEach((badge, i) => {
+        const d = (i + 1) * 14;
+        const base = badge.style.getPropertyValue('--base-transform') || '';
+        badge.style.marginLeft = `${targetX * d * 0.3}px`;
+        badge.style.marginTop = `${targetY * d * 0.3}px`;
+      });
+
+      requestAnimationFrame(lerpParallax);
+    }
+    lerpParallax();
+
+    // ─── VALUE CARD HOVER TILT ───
+    document.querySelectorAll('.value-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `translateY(-6px) rotateX(${-y * 6}deg) rotateY(${x * 6}deg)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+        card.style.transition = 'all 0.5s cubic-bezier(0.23,1,0.32,1)';
+      });
+    });
+
+    // ─── ABOUT CARD SUBTLE TILT ───
+    const aboutCard = document.querySelector('.about-card');
+    if (aboutCard) {
+      aboutCard.addEventListener('mousemove', (e) => {
+        const rect = aboutCard.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        aboutCard.style.transform = `perspective(1400px) rotateX(${-y * 1.5}deg) rotateY(${x * 1.5}deg)`;
+      });
+      aboutCard.addEventListener('mouseleave', () => {
+        aboutCard.style.transform = '';
+        aboutCard.style.transition = 'transform 0.7s cubic-bezier(0.23,1,0.32,1)';
+      });
+    }
+
+    // ─── COUNTER ANIMATION ───
+    function animateCounter(el, target, suffix = '') {
+      let start = 0;
+      const duration = 1800;
+      const startTime = performance.now();
+      const isFloat = target % 1 !== 0;
+
+      function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const ease = 1 - Math.pow(1 - progress, 3);
+        const current = isFloat ? (start + (target - start) * ease).toFixed(1) : Math.round(start + (target - start) * ease);
+        el.textContent = current + suffix;
+        if (progress < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const nums = document.querySelectorAll('.value-num');
+          const targets = [10000, 85, 200, 4.9];
+          const suffixes = ['+', '%', '+', ''];
+          const labels = ['10K+', '85%', '200+', '4.9'];
+
+          nums.forEach((num, i) => {
+            if (targets[i] === 10000) {
+              num.textContent = labels[i];
+            } else {
+              animateCounter(num, targets[i], suffixes[i]);
+            }
+          });
+          observer.disconnect();
+        }
+      });
+    }, { threshold: 0.3 });
+
+    const valuesRow = document.querySelector('.values-row');
+    if (valuesRow) observer.observe(valuesRow);
+
+    // ─── PILLAR ITEMS STAGGER ───
+    const pillars = document.querySelectorAll('.pillar-item');
+    pillars.forEach((item, i) => {
+      item.style.opacity = '0';
+      item.style.transform = 'translateX(-16px)';
+      item.style.transition = `all 0.6s cubic-bezier(0.23,1,0.32,1) ${1.35 + i * 0.12}s`;
+
+      setTimeout(() => {
+        item.style.opacity = '1';
+        item.style.transform = 'translateX(0)';
+      }, (1350 + i * 120));
+    });
+  </script>
+</body>
+</html>
