@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE CLIMB — Motivation • Discipline • Growth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dark: '#050505',
+            accent: '#8B5CF6',
+            'accent-light': '#A78BFA',
+            'accent-dark': '#7C3AED',
+            secondary: '#A1A1AA',
+          },
+          fontFamily: {
+            heading: ['Space Grotesk', 'Inter', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #050505;
+      color: #fff;
+      overflow-x: hidden;
+    }
+    ::selection { background: rgba(139,92,246,0.3); color: #fff; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #050505; }
+    ::-webkit-scrollbar-thumb { background: #8B5CF6; border-radius: 10px; }
+
+    /* Glass */
+    .glass {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .glass-strong {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .glow { box-shadow: 0 0 40px rgba(139,92,246,0.15), 0 0 80px rgba(139,92,246,0.05); }
+    .glow-strong { box-shadow: 0 0 60px rgba(139,92,246,0.25), 0 0 120px rgba(139,92,246,0.08); }
+    .text-glow { text-shadow: 0 0 60px rgba(139,92,246,0.4); }
+
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+      position: relative; overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+    .btn-primary::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, #A78BFA 0%, #8B5CF6 100%);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .btn-primary:hover::before { opacity: 1; }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(139,92,246,0.35);
+    }
+    .btn-primary span, .btn-primary .iconify { position: relative; z-index: 1; }
+
+    .btn-glass {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+    .btn-glass:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(139,92,246,0.3);
+      transform: translateY(-2px);
+    }
+
+    /* Cards */
+    .card-hover {
+      transition: all 0.45s cubic-bezier(0.4,0,0.2,1);
+    }
+    .card-hover:hover {
+      transform: translateY(-10px);
+      border-color: rgba(139,92,246,0.35);
+      box-shadow: 0 25px 60px rgba(139,92,246,0.15), 0 0 40px rgba(139,92,246,0.06);
+    }
+
+    /* Float */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-14px); }
+    }
+    .float { animation: float 6s ease-in-out infinite; }
+    .float-d1 { animation-delay: -1.5s; }
+    .float-d2 { animation-delay: -3s; }
+    .float-d3 { animation-delay: -4.5s; }
+
+    @keyframes pulse-soft {
+      0%, 100% { opacity: 0.4; transform: scale(1); }
+      50% { opacity: 0.65; transform: scale(1.08); }
+    }
+    .pulse-soft { animation: pulse-soft 5s ease-in-out infinite; }
+
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    /* Canvas */
+    #hero-canvas {
+      position: absolute; top: 0; right: 0;
+      width: 55%; height: 100%; z-index: 1;
+      pointer-events: none;
+    }
+    #showcase-canvas { width: 100%; height: 100%; }
+
+    @media (max-width: 768px) {
+      #hero-canvas { width: 100%; height: 45%; opacity: 0.35; }
+    }
+
+    /* Scrollbar hidden for stories */
+    .scroll-hide { scrollbar-width: none; -ms-overflow-style: none; }
+    .scroll-hide::-webkit-scrollbar { display: none; }
+
+    /* Nav */
+    .nav-glass {
+      background: rgba(5,5,5,0.75);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.45s cubic-bezier(0.4,0,0.2,1);
+    }
+    .mobile-menu.open { transform: translateX(0); }
+
+    /* Modal */
+    .modal-overlay {
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: all; }
+    .modal-box {
+      transform: scale(0.88) translateY(30px);
+      transition: transform 0.45s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .modal-overlay.active .modal-box {
+      transform: scale(1) translateY(0);
+    }
+
+    /* Toast */
+    .toast-container {
+      transform: translateX(120%);
+      transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .toast-container.show { transform: translateX(0); }
+
+    /* Like */
+    .like-active { color: #EF4444 !important; }
+    .like-active .iconify { color: #EF4444 !important; }
+
+    /* Quote card border glow on hover */
+    .quote-card::before {
+      content: ''; position: absolute; inset: -1px;
+      border-radius: inherit; padding: 1px;
+      background: linear-gradient(135deg, transparent, rgba(139,92,246,0), transparent);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      transition: background 0.4s; pointer-events: none;
+    }
+    .quote-card:hover::before {
+      background: linear-gradient(135deg, rgba(139,92,246,0.5), transparent, rgba(139,92,246,0.3));
+    }
+
+    /* Section reveal helper */
+    .reveal { opacity: 0; transform: translateY(40px); }
+
+    /* Parallax layer */
+    .parallax-orb {
+      position: absolute; border-radius: 50%; pointer-events: none;
+      will-change: transform;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast -->
+  <div id="toast" class="toast-container fixed top-6 right-6 z-[200] glass-strong rounded-2xl px-6 py-4 flex items-center gap-3 max-w-sm">
+    <div class="w-8 h-8 rounded-lg bg-accent/20 flex items-center justify-center flex-shrink-0">
+      <span class="iconify text-accent" data-icon="lucide:check" style="font-size:16px"></span>
+    </div>
+    <span id="toast-msg" class="text-sm font-medium"></span>
+  </div>
+
+  <!-- ========== NAV ========== -->
+  <nav class="fixed top-0 left-0 right-0 z-50 nav-glass border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="font-heading font-bold text-lg tracking-tight flex items-center gap-2">
+        <span class="iconify text-accent text-xl" data-icon="lucide:mountain"></span>
+        THE <span class="text-accent">CLIMB</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#about" class="text-sm text-secondary hover:text-white transition-colors duration-200">About</a>
+        <a href="#quotes" class="text-sm text-secondary hover:text-white transition-colors duration-200">Quotes</a>
+        <a href="#community" class="text-sm text-secondary hover:text-white transition-colors duration-200">Community</a>
+        <a href="#stories" class="text-sm text-secondary hover:text-white transition-colors duration-200">Stories</a>
+        <a href="#newsletter" class="btn-primary text-sm font-semibold px-5 py-2.5 rounded-xl inline-flex items-center gap-2">
+          <span>Join Us</span>
+          <span class="iconify" data-icon="lucide:arrow-right" style="font-size:14px"></span>
+        </a>
+      </div>
+      <button id="burger" class="md:hidden text-white p-2 -mr-2">
+        <span class="iconify text-2xl" data-icon="lucide:menu"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="mobile-menu fixed inset-0 z-[60] bg-dark/95 backdrop-blur-2xl flex flex-col items-center justify-center gap-8">
+    <button id="burger-close" class="absolute top-5 right-6 text-white p-2">
+      <span class="iconify text-2xl" data-icon="lucide:x"></span>
+    </button>
+    <a href="#about" class="mob-link text-2xl font-heading font-semibold hover:text-accent transition-colors">About</a>
+    <a href="#quotes" class="mob-link text-2xl font-heading font-semibold hover:text-accent transition-colors">Quotes</a>
+    <a href="#community" class="mob-link text-2xl font-heading font-semibold hover:text-accent transition-colors">Community</a>
+    <a href="#stories" class="mob-link text-2xl font-heading font-semibold hover:text-accent transition-colors">Stories</a>
+    <a href="#newsletter" class="mob-link btn-primary text-lg font-semibold px-8 py-3.5 rounded-xl mt-4 inline-flex items-center gap-2">
+      <span>Join Us</span>
+    </a>
+  </div>
+
+  <!-- ========== HERO ========== -->
+  <section id="hero" class="relative min-h-screen flex items-center overflow-hidden">
+    <!-- Orbs -->
+    <div class="parallax-orb w-[700px] h-[700px] bg-accent/[0.07] blur-[160px] top-[-10%] left-[-10%] pulse-soft" data-speed="0.05"></div>
+    <div class="parallax-orb w-[500px] h-[500px] bg-purple-600/[0.06] blur-[130px] bottom-[-5%] right-[10%] pulse-soft" data-speed="0.08" style="animation-delay:-2.5s"></div>
+    <div class="parallax-orb w-[300px] h-[300px] bg-violet-400/[0.04] blur-[100px] top-[40%] right-[30%] pulse-soft" data-speed="0.12" style="animation-delay:-4s"></div>
+
+    <!-- 3D Canvas -->
+    <canvas id="hero-canvas"></canvas>
+
+    <!-- Content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-6 pt-32 pb-20 md:pt-40 md:pb-32 w-full">
+      <div class="max-w-2xl">
+        <div class="hero-el opacity-0 translate-y-8">
+          <p class="inline-flex items-center gap-3 text-xs font-semibold tracking-[0.3em] uppercase text-accent mb-8">
+            <span class="w-8 h-px bg-accent/60"></span>
+            Motivation · Discipline · Growth
+          </p>
+        </div>
+        <h1 class="hero-el opacity-0 translate-y-8 font-heading text-6xl md:text-8xl lg:text-9xl font-bold tracking-tighter leading-[0.9] mb-7">
+          THE<br><span class="text-glow text-accent">CLIMB</span>
+        </h1>
+        <p class="hero-el opacity-0 translate-y-8 text-lg md:text-xl text-secondary leading-relaxed mb-10 max-w-lg font-light">
+          Every step forward is proof that you refused to quit.
+        </p>
+        <div class="hero-el opacity-0 translate-y-8 flex flex-wrap gap-4">
+          <a href="#about" class="btn-primary text-sm font-semibold px-8 py-4 rounded-xl inline-flex items-center gap-2.5">
+            <span>Start Climbing</span>
+            <span class="iconify" data-icon="lucide:arrow-up-right" style="font-size:16px"></span>
+          </a>
+          <a href="#community" class="btn-glass text-sm font-semibold px-8 py-4 rounded-xl inline-flex items-center gap-2.5 text-white">
+            <span>Join Community</span>
+            <span class="iconify" data-icon="lucide:users" style="font-size:16px"></span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="hero-el opacity-0 absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2">
+      <span class="text-[10px] text-secondary/60 tracking-[0.3em] uppercase">Scroll</span>
+      <div class="w-5 h-9 border border-white/15 rounded-full flex justify-center pt-2">
+        <div class="w-1 h-2.5 bg-accent/70 rounded-full animate-bounce"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT ========== -->
+  <section id="about" class="relative py-28 md:py-36">
+    <div class="parallax-orb w-[400px] h-[400px] bg-accent/[0.04] blur-[120px] top-[20%] right-[-5%]" data-speed="0.03"></div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="text-center max-w-2xl mx-auto mb-20">
+        <p class="reveal text-xs font-semibold tracking-[0.3em] uppercase text-accent mb-5">About</p>
+        <h2 class="reveal font-heading text-4xl md:text-6xl font-bold tracking-tight mb-6">
+          Growth Happens <span class="text-accent text-glow">Uphill</span>
+        </h2>
+        <p class="reveal text-secondary text-lg leading-relaxed font-light">
+          The Climb is a place for ambitious people who choose progress over excuses and consistency over comfort.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="reveal glass rounded-2xl p-7 card-hover float">
+          <div class="w-14 h-14 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center mb-6">
+            <span class="iconify text-accent text-2xl" data-icon="lucide:brain"></span>
+          </div>
+          <h3 class="font-heading font-semibold text-lg mb-2.5">Mindset</h3>
+          <p class="text-secondary text-sm leading-relaxed">Your beliefs shape your reality. Cultivate a mind that sees obstacles as opportunities.</p>
+        </div>
+        <div class="reveal glass rounded-2xl p-7 card-hover float float-d1">
+          <div class="w-14 h-14 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center mb-6">
+            <span class="iconify text-accent text-2xl" data-icon="lucide:shield"></span>
+          </div>
+          <h3 class="font-heading font-semibold text-lg mb-2.5">Discipline</h3>
+          <p class="text-secondary text-sm leading-relaxed">Motivation fades, discipline endures. Build systems that outlast your inspiration.</p>
+        </div>
+        <div class="reveal glass rounded-2xl p-7 card-hover float float-d2">
+          <div class="w-14 h-14 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center mb-6">
+            <span class="iconify text-accent text-2xl" data-icon="lucide:repeat"></span>
+          </div>
+          <h3 class="font-heading font-semibold text-lg mb-2.5">Consistency</h3>
+          <p class="text-secondary text-sm leading-relaxed">Small daily actions compound into extraordinary results over time.</p>
+        </div>
+        <div class="reveal glass rounded-2xl p-7 card-hover float float-d3">
+          <div class="w-14 h-14 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center mb-6">
+            <span class="iconify text-accent text-2xl" data-icon="lucide:trophy"></span>
+          </div>
+          <h3 class="font-heading font-semibold text-lg mb-2.5">Success</h3>
+          <p class="text-secondary text-sm leading-relaxed">Success is the sum of small efforts repeated day in and day out.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== QUOTES ========== -->
+  <section id="quotes" class="relative py-28 md:py-36">
+    <div class="parallax-orb w-[500px] h-[500px] bg-accent/[0.04] blur-[140px] top-[30%] left-[-8%]" data-speed="0.04"></div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="text-center max-w-2xl mx-auto mb-20">
+        <p class="reveal text-xs font-semibold tracking-[0.3em] uppercase text-accent mb-5">Inspiration</p>
+        <h2 class="reveal font-heading text-4xl md:text-6xl font-bold tracking-tight">
+          Words That <span class="text-accent text-glow">Fuel</span> The Journey
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="reveal quote-card relative glass rounded-2xl p-8 card-hover overflow-hidden">
+          <span class="iconify text-accent/20 text-5xl mb-5 block" data-icon="lucide:quote"></span>
+          <p class="text-lg font-medium leading-relaxed mb-6">Discipline carries you where motivation cannot.</p>
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center">
+              <span class="iconify text-accent text-sm" data-icon="lucide:flame"></span>
+            </div>
+            <span class="text-secondary text-sm">Daily Reminder</span>
+          </div>
+        </div>
+
+        <div class="reveal quote-card relative glass rounded-2xl p-8 card-hover overflow-hidden lg:mt-10">
+          <span class="iconify text-accent/20 text-5xl mb-5 block" data-icon="lucide:quote"></span>
+          <p class="text-lg font-medium leading-relaxed mb-6">The mountain gets steeper before the view gets better.</p>
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center">
+              <span class="iconify text-accent text-sm" data-icon="lucide:mountain"></span>
+            </div>
+            <span class="text-secondary text-sm">Mountain Wisdom</span>
+          </div>
+        </div>
+
+        <div class="reveal quote-card relative glass rounded-2xl p-8 card-hover overflow-hidden">
+          <span class="iconify text-accent/20 text-5xl mb-5 block" data-icon="lucide:quote"></span>
+          <p class="text-lg font-medium leading-relaxed mb-6">Small steps every day create extraordinary results.</p>
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center">
+              <span class="iconify text-accent text-sm" data-icon="lucide:footprints"></span>
+            </div>
+            <span class="text-secondary text-sm">Step by Step</span>
+          </div>
+        </div>
+
+        <div class="reveal quote-card relative glass rounded-2xl p-8 card-hover overflow-hidden lg:mt-[-2rem]">
+          <span class="iconify text-accent/20 text-5xl mb-5 block" data-icon="lucide:quote"></span>
+          <p class="text-lg font-medium leading-relaxed mb-6">You don't need motivation. You need a decision.</p>
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center">
+              <span class="iconify text-accent text-sm" data-icon="lucide:zap"></span>
+            </div>
+            <span class="text-secondary text-sm">Decide Now</span>
+          </div>
+        </div>
+
+        <div class="reveal quote-card relative glass rounded-2xl p-8 card-hover overflow-hidden">
+          <span class="iconify text-accent/20 text-5xl mb-5 block" data-icon="lucide:quote"></span>
+          <p class="text-lg font-medium leading-relaxed mb-6">Comfort is the enemy of progress. Choose the climb.</p>
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center">
+              <span class="iconify text-accent text-sm" data-icon="lucide:trending-up"></span>
+            </div>
+            <span class="text-secondary text-sm">Rise Above</span>
+          </div>
+        </div>
+
+        <div class="reveal quote-card relative glass rounded-2xl p-8 card-hover overflow-hidden lg:mt-[-2rem]">
+          <span class="iconify text-accent/20 text-5xl mb-5 block" data-icon="lucide:quote"></span>
+          <p class="text-lg font-medium leading-relaxed mb-6">The only person you need to be better than is who you were yesterday.</p>
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center">
+              <span class="iconify text-accent text-sm" data-icon="lucide:target"></span>
+            </div>
+            <span class="text-secondary text-sm">Self Growth</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 3D SHOWCASE ========== -->
+  <section id="showcase" class="relative py-28 md:py-36">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="reveal relative glass rounded-[2rem] overflow-hidden min-h-[650px] md:min-h-[750px] glow-strong">
+        <canvas id="showcase-canvas" class="absolute inset-0 w-full h-full"></canvas>
+        <!-- Gradient overlay for text readability -->
+        <div class="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/30 to-transparent z-[1]"></div>
+        <div class="relative z-[2] flex flex-col items-center justify-center min-h-[650px] md:min-h-[750px] text-center px-6">
+          <div class="reveal inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-8">
+            <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+            <span class="text-xs font-medium text-accent tracking-wider uppercase">Beyond The Summit</span>
+          </div>
+          <h2 class="reveal font-heading text-3xl md:text-5xl lg:text-7xl font-bold tracking-tight max-w-4xl leading-[1.1]">
+            Your next level is above your <span class="text-accent text-glow">comfort zone</span>
+          </h2>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== COMMUNITY ========== -->
+  <section id="community" class="relative py-28 md:py-36">
+    <div class="parallax-orb w-[400px] h-[400px] bg-accent/[0.04] blur-[120px] bottom-[10%] right-[-5%]" data-speed="0.03"></div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-14 gap-6">
+        <div>
+          <p class="reveal text-xs font-semibold tracking-[0.3em] uppercase text-accent mb-5">Community</p>
+          <h2 class="reveal font-heading text-4xl md:text-6xl font-bold tracking-tight">
+            The Climb <span class="text-accent text-glow">Community</span>
+          </h2>
+        </div>
+        <button id="open-modal" class="reveal btn-primary text-sm font-semibold px-6 py-3.5 rounded-xl inline-flex items-center gap-2 self-start md:self-auto">
+          <span class="iconify" data-icon="lucide:plus" style="font-size:16px"></span>
+          <span>New Post</span>
+        </button>
+      </div>
+
+      <div id="posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Posts will be rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== NEW POST MODAL ========== -->
+  <div id="post-modal" class="modal-overlay fixed inset-0 z-[100] bg-black/60 backdrop-blur-md flex items-center justify-center p-6">
+    <div class="modal-box glass-strong rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
+      <!-- MacBook bar -->
+      <div class="flex items-center gap-2 px-5 py-3.5 border-b border-white/10 bg-white/[0.03]">
+        <button id="close-dot" class="w-3 h-3 rounded-full bg-[#FF5F57] hover:brightness-110 transition"></button>
+        <div class="w-3 h-3 rounded-full bg-[#FEBC2E]"></div>
+        <div class="w-3 h-3 rounded-full bg-[#28C840]"></div>
+        <span class="text-[11px] text-secondary/60 ml-3 font-medium tracking-wide">New Post</span>
+      </div>
+      <div class="p-7">
+        <label class="block text-sm font-medium text-secondary mb-2.5">Quote Title</label>
+        <input id="inp-title" type="text" placeholder="e.g., Daily Motivation" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/25 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 mb-5 transition-all">
+        <label class="block text-sm font-medium text-secondary mb-2.5">Your Message</label>
+        <textarea id="inp-msg" rows="4" placeholder="Share your thoughts..." class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-white/25 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 resize-none mb-6 transition-all"></textarea>
+        <button id="submit-post" class="btn-primary w-full text-sm font-semibold py-3.5 rounded-xl flex items-center justify-center gap-2">
+          <span class="iconify" data-icon="lucide:send" style="font-size:16px"></span>
+          <span>Post</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== SUCCESS STORIES ========== -->
+  <section id="stories" class="relative py-28 md:py-36">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <p class="reveal text-xs font-semibold tracking-[0.3em] uppercase text-accent mb-5">Stories</p>
+        <h2 class="reveal font-heading text-4xl md:text-6xl font-bold tracking-tight">
+          Success <span class="text-accent text-glow">Stories</span>
+        </h2>
+      </div>
+
+      <div id="stories-scroll" class="scroll-hide flex gap-6 overflow-x-auto pb-4 -mx-6 px-6 snap-x snap-mandatory">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== NEWSLETTER ========== -->
+  <section id="newsletter" class="relative py-28 md:py-36">
+    <div class="parallax-orb w-[600px] h-[400px] bg-accent/[0.06] blur-[150px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" data-speed="0"></div>
+    <div class="max-w-2xl mx-auto px-6 relative z-10">
+      <div class="reveal glass rounded-3xl p-10 md:p-14 text-center glow">
+        <div class="w-18 h-18 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center mx-auto mb-7" style="width:72px;height:72px">
+          <span class="iconify text-accent text-4xl" data-icon="lucide:mountain-snow"></span>
+        </div>
+        <h2 class="font-heading text-3xl md:text-5xl font-bold tracking-tight mb-4">Keep Climbing</h2>
+        <p class="text-secondary text-lg mb-10 font-light">Get weekly motivation and growth insights.</p>
+        <form id="nl-form" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+          <input id="nl-email" type="email" placeholder="your@email.com" required class="flex-1 bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-sm text-white placeholder-white/25 focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all">
+          <button type="submit" class="btn-primary text-sm font-semibold px-7 py-4 rounded-xl whitespace-nowrap flex items-center gap-2 justify-center">
+            <span>Join The Climb</span>
+            <span class="iconify" data-icon="lucide:arrow-right" style="font-size:16px"></span>
+          </button>
+        </form>
+        <p class="text-xs text-secondary/50 mt-5">No spam, just pure motivation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="border-t border-white/5 pt-20 pb-10">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+        <div class="md:col-span-1">
+          <a href="#" class="font-heading font-bold text-xl tracking-tight inline-flex items-center gap-2 mb-5">
+            <span class="iconify text-accent text-xl" data-icon="lucide:mountain"></span>
+            THE <span class="text-accent">CLIMB</span>
+          </a>
+          <p class="text-secondary text-sm leading-relaxed">Built for dreamers who refuse to stay still.</p>
+        </div>
+        <div>
+          <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-secondary/50 mb-5">Navigation</p>
+          <div class="flex flex-col gap-3.5">
+            <a href="#hero" class="text-sm text-secondary hover:text-white transition-colors">Home</a>
+            <a href="#community" class="text-sm text-secondary hover:text-white transition-colors">Community</a>
+            <a href="#quotes" class="text-sm text-secondary hover:text-white transition-colors">Quotes</a>
+            <a href="#stories" class="text-sm text-secondary hover:text-white transition-colors">Stories</a>
+          </div>
+        </div>
+        <div>
+          <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-secondary/50 mb-5">Resources</p>
+          <div class="flex flex-col gap-3.5">
+            <a href="#" class="text-sm text-secondary hover:text-white transition-colors">Daily Motivation</a>
+            <a href="#" class="text-sm text-secondary hover:text-white transition-colors">Growth Toolkit</a>
+            <a href="#" class="text-sm text-secondary hover:text-white transition-colors">Community Guidelines</a>
+            <a href="#" class="text-sm text-secondary hover:text-white transition-colors">Contact</a>
+          </div>
+        </div>
+        <div>
+          <p class="text-[11px] font-semibold tracking-[0.2em] uppercase text-secondary/50 mb-5">Connect</p>
+          <div class="flex gap-3">
+            <a href="#" class="w-10 h-10 rounded-xl glass flex items-center justify-center hover:bg-white/10 hover:border-accent/30 transition-all duration-300">
+              <span class="iconify text-lg" data-icon="lucide:instagram"></span>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-xl glass flex items-center justify-center hover:bg-white/10 hover:border-accent/30 transition-all duration-300">
+              <span class="iconify text-lg" data-icon="lucide:twitter"></span>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-xl glass flex items-center justify-center hover:bg-white/10 hover:border-accent/30 transition-all duration-300">
+              <span class="iconify text-lg" data-icon="lucide:linkedin"></span>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-xl glass flex items-center justify-center hover:bg-white/10 hover:border-accent/30 transition-all duration-300">
+              <span class="iconify text-lg" data-icon="lucide:youtube"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-secondary/40">© 2025 The Climb. All rights reserved.</p>
+        <p class="text-xs text-secondary/30 italic">Built for dreamers who refuse to stay still.</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script>
+  (function() {
+    'use strict';
+
+    /* ───── DATA ───── */
+    const postsData = [
+      { name:'Alex Rivera', time:'2 hours ago', avatar:'climb-u1', text:'"Woke up at 5 AM for the 30th day straight. The voice saying \'skip today\' gets quieter every time you ignore it."', likes:24, comments:8 },
+      { name:'Sarah Chen', time:'5 hours ago', avatar:'climb-u2', text:'"Failed my first business. Started another the next day. Failure isn\'t the opposite of success — it\'s part of it."', likes:57, comments:15 },
+      { name:'Marcus Johnson', time:'Yesterday', avatar:'climb-u3', text:'"Read 20 pages every day this year. That\'s 36 books. Knowledge compounds faster than interest."', likes:41, comments:12 },
+      { name:'Priya Sharma', time:'2 days ago', avatar:'climb-u4', text:'"The gym doesn\'t care about your feelings. It only rewards consistency. Same goes for life."', likes:33, comments:9 },
+      { name:'Jordan Kim', time:'3 days ago', avatar:'climb-u5', text:'"Stopped comparing my chapter 2 to someone else\'s chapter 20. My pace is my power."', likes:68, comments:21 },
+      { name:'David Okafor', time:'4 days ago', avatar:'climb-u6', text:'"Every expert was once a beginner. The difference? They refused to stay one."', likes:45, comments:17 },
+    ];
+
+    const storiesData = [
+      { name:'Emily Zhang', tag:'Lost 50 lbs in 10 months', avatar:'story-p1', text:'"I started with just a 10-minute walk. Ten months later, I ran my first marathon. The climb is real and it starts with one step."' },
+      { name:'James Wright', tag:'Built a $1M business', avatar:'story-p2', text:'"From my garage to a seven-figure company. Every night I worked after my 9-to-5. Discipline built my dream."' },
+      { name:'Aisha Patel', tag:'Went from C to Dean\'s List', avatar:'story-p3', text:'"I was told I wasn\'t smart enough. Now I\'m graduating with honors. Consistency and belief changed everything."' },
+      { name:'Carlos Mendez', tag:'1000 days of meditation', avatar:'story-p4', text:'"1,000 days without missing once. My mind went from chaos to clarity. The habit rewired my entire life."' },
+      { name:'Lena Kowalski', tag:'Wrote a bestselling novel', avatar:'story-p5', text:'"200 rejections. 200 times I rewrote. On the 201st attempt, I got a yes. Persistence is the ultimate superpower."' },
+    ];
+
+    /* ───── RENDER POSTS ───── */
+    const postsGrid = document.getElementById('posts-grid');
+    postsData.forEach((p, i) => {
+      const card = document.createElement('div');
+      card.className = 'reveal glass rounded-2xl p-6 card-hover';
+      card.style.transitionDelay = `${i * 0.05}s`;
+      card.innerHTML = `
+        <div class="flex items-center gap-3 mb-4">
+          <img src="https://picsum.photos/seed/${p.avatar}/100/100.jpg" alt="${p.name}" class="w-10 h-10 rounded-full object-cover border border-white/10">
+          <div>
+            <p class="text-sm font-semibold">${p.name}</p>
+            <p class="text-[11px] text-secondary">${p.time}</p>
+          </div>
+        </div>
+        <p class="text-secondary leading-relaxed mb-5 text-[15px]">${p.text}</p>
+        <div class="flex items-center gap-5">
+          <button class="like-btn flex items-center gap-1.5 text-secondary hover:text-red-400 transition-colors text-sm" data-likes="${p.likes}">
+            <span class="iconify" data-icon="lucide:heart" style="font-size:16px"></span>
+            <span class="like-num">${p.likes}</span>
+          </button>
+          <button class="flex items-center gap-1.5 text-secondary hover:text-accent transition-colors text-sm">
+            <span class="iconify" data-icon="lucide:message-circle" style="font-size:16px"></span>
+            ${p.comments}
+          </button>
+        </div>`;
+      postsGrid.appendChild(card);
+    });
+
+    /* ───── LIKE BUTTONS ───── */
+    postsGrid.addEventListener('click', function(e) {
+      const btn = e.target.closest('.like-btn');
+      if (!btn) return;
+      btn.classList.toggle('like-active');
+      const numEl = btn.querySelector('.like-num');
+      let n = parseInt(numEl.textContent);
+      numEl.textContent = btn.classList.contains('like-active') ? n + 1 : n - 1;
+    });
+
+    /* ───── RENDER STORIES ───── */
+    const storiesScroll = document.getElementById('stories-scroll');
+    storiesData.forEach((s, i) => {
+      const card = document.createElement('div');
+      card.className = 'story-card glass rounded-2xl p-6 min-w-[320px] md:min-w-[380px] card-hover snap-start';
+      card.innerHTML = `
+        <div class="flex items-center gap-4 mb-5">
+          <img src="https://picsum.photos/seed/${s.avatar}/120/120.jpg" alt="${s.name}" class="w-14 h-14 rounded-full object-cover border-2 border-accent/30">
+          <div>
+            <p class="font-semibold">${s.name}</p>
+            <p class="text-xs text-accent font-medium">${s.tag}</p>
+          </div>
+        </div>
+        <p class="text-secondary text-sm leading-relaxed">${s.text}</p>`;
+      storiesScroll.appendChild(card);
+    });
+
+    /* ───── MOBILE MENU ───── */
+    const mobileMenu = document.getElementById('mobile-menu');
+    document.getElementById('burger').addEventListener('click', () => mobileMenu.classList.add('open'));
+    document.getElementById('burger-close').addEventListener('click', () => mobileMenu.classList.remove('open'));
+    document.querySelectorAll('.mob-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+    /* ───── TOAST ───── */
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 3200);
+    }
+
+    /* ───── MODAL ───── */
+    const modal = document.getElementById('post-modal');
+    document.getElementById('open-modal').addEventListener('click', () => modal.classList.add('active'));
+    document.getElementById('close-dot').addEventListener('click', () => modal.classList.remove('active'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('active'); });
+
+    document.getElementById('submit-post').addEventListener('click', () => {
+      const t = document.getElementById('inp-title').value.trim();
+      const m = document.getElementById('inp-msg').value.trim();
+      if (!t || !m) { toast('Please fill in all fields'); return; }
+
+      // Add post to grid dynamically
+      const card = document.createElement('div');
+      card.className = 'glass rounded-2xl p-6 card-hover';
+      card.style.opacity = '0'; card.style.transform = 'translateY(20px)';
+      card.innerHTML = `
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-full bg-accent/20 border border-accent/30 flex items-center justify-center">
+            <span class="iconify text-accent" data-icon="lucide:user" style="font-size:18px"></span>
+          </div>
+          <div>
+            <p class="text-sm font-semibold">You</p>
+            <p class="text-[11px] text-secondary">Just now</p>
+          </div>
+        </div>
+        <p class="text-secondary leading-relaxed mb-5 text-[15px]">"${m}"</p>
+        <div class="flex items-center gap-5">
+          <button class="like-btn flex items-center gap-1.5 text-secondary hover:text-red-400 transition-colors text-sm" data-likes="0">
+            <span class="iconify" data-icon="lucide:heart" style="font-size:16px"></span>
+            <span class="like-num">0</span>
+          </button>
+          <button class="flex items-center gap-1.5 text-secondary hover:text-accent transition-colors text-sm">
+            <span class="iconify" data-icon="lucide:message-circle" style="font-size:16px"></span>
+            0
+          </button>
+        </div>`;
+      postsGrid.insertBefore(card, postsGrid.firstChild);
+      gsap.to(card, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' });
+
+      document.getElementById('inp-title').value = '';
+      document.getElementById('inp-msg').value = '';
+      modal.classList.remove('active');
+      toast('Your post has been shared! 🏔️');
+    });
+
+    /* ───── NEWSLETTER ───── */
+    document.getElementById('nl-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('nl-email').value.trim();
+      if (email) {
+        document.getElementById('nl-email').value = '';
+        toast('Welcome to The Climb! 🚀');
+      }
+    });
+
+    /* ───── GSAP + SCROLLTRIGGER ───── */
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Hero entrance
+    gsap.to('.hero-el', {
+      opacity: 1, y: 0, duration: 1, stagger: 0.12,
+      ease: 'power3.out', delay: 0.4
+    });
+
+    // Generic reveals
+    function initReveals() {
+      document.querySelectorAll('.reveal').forEach(el => {
+        if (el._st) return; // avoid duplicates
+        el._st = ScrollTrigger.create({
+          trigger: el,
+          start: 'top 88%',
+          onEnter: () => {
+            gsap.to(el, { opacity: 1, y: 0, duration: 0.75, ease: 'power3.out' });
+          }
+        });
+      });
+    }
+    initReveals();
+
+    // Story cards stagger
+    function initStoryCards() {
+      document.querySelectorAll('.story-card').forEach((card, i) => {
+        ScrollTrigger.create({
+          trigger: card,
+          start: 'top 90%',
+          onEnter: () => {
+            gsap.to(card, { opacity: 1, y: 0, duration: 0.6, delay: i * 0.08, ease: 'power2.out' });
+          }
+        });
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px)';
+      });
+    }
+    initStoryCards();
+
+    // Parallax on scroll for orbs
+    document.querySelectorAll('.parallax-orb[data-speed]').forEach(orb => {
+      const speed = parseFloat(orb.dataset.speed) || 0.05;
+      gsap.to(orb, {
+        scrollTrigger: {
+          trigger: orb.parentElement,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 1
+        },
+        y: () => -100 * speed / 0.05,
+        ease: 'none'
+      });
+    });
+
+    // Nav border on scroll
+    const nav = document.querySelector('nav');
+    ScrollTrigger.create({
+      start: 80,
+      onUpdate: (self) => {
+        nav.style.borderBottomColor = self.progress > 0.01 ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.03)';
+      }
+    });
+
+    // Smooth anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    /* ───── THREE.JS — HERO 3D MOUNTAIN ───── */
+    ;(function initHeroScene() {
+      const canvas = document.getElementById('hero-canvas');
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
+      camera.position.set(0, 0.3, 5);
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      // Mountain shape — cone with displaced vertices
+      const mountainGeo = new THREE.ConeGeometry(1.6, 3, 6, 8);
+      // Displace vertices for organic mountain feel
+      const pos = mountainGeo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+        if (y < 1.4) { // don't displace tip too much
+          pos.setX(i, x + (Math.random() - 0.5) * 0.25);
+          pos.setZ(i, z + (Math.random() - 0.5) * 0.25);
+        }
+      }
+      mountainGeo.computeVertexNormals();
+
+      const mountainMat = new THREE.MeshStandardMaterial({
+        color: 0x8B5CF6,
+        metalness: 0.2,
+        roughness: 0.7,
+        transparent: true,
+        opacity: 0.12
+      });
+      const mountain = new THREE.Mesh(mountainGeo, mountainMat);
+      scene.add(mountain);
+
+      // Wireframe overlay
+      const wireGeo = new THREE.ConeGeometry(1.62, 3.02, 6, 8);
+      const wirePos = wireGeo.attributes.position;
+      for (let i = 0; i < wirePos.count; i++) {
+        const x = wirePos.getX(i), y = wirePos.getY(i), z = wirePos.getZ(i);
+        if (y < 1.4) {
+          wirePos.setX(i, x + (Math.random() - 0.5) * 0.25);
+          wirePos.setZ(i, z + (Math.random() - 0.5) * 0.25);
+        }
+      }
+      wireGeo.computeVertexNormals();
+      const wireMat = new THREE.MeshBasicMaterial({
+        color: 0xA78BFA, wireframe: true, transparent: true, opacity: 0.35
+      });
+      const wire = new THREE.Mesh(wireGeo, wireMat);
+      scene.add(wire);
+
+      // Smaller accent cone
+      const smallGeo = new THREE.ConeGeometry(0.6, 1.2, 4, 4);
+      const smallMat = new THREE.MeshStandardMaterial({
+        color: 0x7C3AED, metalness: 0.4, roughness: 0.5,
+        transparent: true, opacity: 0.18
+      });
+      const small = new THREE.Mesh(smallGeo, smallMat);
+      small.position.set(1.8, -0.6, -0.5);
+      scene.add(small);
+
+      const smallWire = new THREE.Mesh(
+        new THREE.ConeGeometry(0.62, 1.22, 4, 4),
+        new THREE.MeshBasicMaterial({ color: 0xA78BFA, wireframe: true, transparent: true, opacity: 0.25 })
+      );
+      smallWire.position.copy(small.position);
+      scene.add(smallWire);
+
+      // Glow core
+      const glowGeo = new THREE.SphereGeometry(0.5, 32, 32);
+      const glowMat = new THREE.MeshBasicMaterial({ color: 0x8B5CF6, transparent: true, opacity: 0.06 });
+      const glow = new THREE.Mesh(glowGeo, glowMat);
+      glow.position.y = 0.5;
+      scene.add(glow);
+
+      // Particles
+      const pCount = 80;
+      const pGeo = new THREE.BufferGeometry();
+      const pPositions = new Float32Array(pCount * 3);
+      for (let i = 0; i < pCount; i++) {
+        pPositions[i*3] = (Math.random() - 0.5) * 8;
+        pPositions[i*3+1] = (Math.random() - 0.5) * 6;
+        pPositions[i*3+2] = (Math.random() - 0.5) * 6;
+      }
+      pGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+      const pMat = new THREE.PointsMaterial({ color: 0xA78BFA, size: 0.025, transparent: true, opacity: 0.6 });
+      const particles = new THREE.Points(pGeo, pMat);
+      scene.add(particles);
+
+      // Lights
+      scene.add(new THREE.AmbientLight(0xffffff, 0.3));
+      const pl1 = new THREE.PointLight(0x8B5CF6, 2.5, 12);
+      pl1.position.set(2, 3, 3);
+      scene.add(pl1);
+      const pl2 = new THREE.PointLight(0x7C3AED, 1.5, 10);
+      pl2.position.set(-2, -1, 2);
+      scene.add(pl2);
+
+      // Mouse tracking
+      let mx = 0, my = 0, tx = 0, ty = 0;
+      window.addEventListener('mousemove', e => {
+        mx = (e.clientX / window.innerWidth - 0.5) * 2;
+        my = (e.clientY / window.innerHeight - 0.5) * 2;
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        tx += (mx * 0.3 - tx) * 0.04;
+        ty += (my * 0.3 - ty) * 0.04;
+
+        mountain.rotation.y += 0.003;
+        mountain.rotation.x = ty * 0.25;
+        mountain.position.x = tx * 0.15;
+        mountain.position.y = ty * 0.1;
+
+        wire.rotation.copy(mountain.rotation);
+        wire.position.copy(mountain.position);
+
+        small.rotation.y -= 0.004;
+        smallWire.rotation.y = small.rotation.y;
+
+        glow.rotation.y += 0.005;
+        particles.rotation.y += 0.0008;
+        particles.rotation.x += 0.0003;
+
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      function onResize() {
+        const w = canvas.clientWidth, h = canvas.clientHeight;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      }
+      window.addEventListener('resize', onResize);
+    })();
+
+    /* ───── THREE.JS — SHOWCASE 3D CRYSTAL ───── */
+    ;(function initShowcaseScene() {
+      const canvas = document.getElementById('showcase-canvas');
+      const parent = canvas.parentElement;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(50, parent.clientWidth / parent.clientHeight, 0.1, 100);
+      camera.position.set(0, 0, 5.5);
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setSize(parent.clientWidth, parent.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      // Main crystal — octahedron
+      const crystalGeo = new THREE.OctahedronGeometry(2, 0);
+      const crystalMat = new THREE.MeshStandardMaterial({
+        color: 0x8B5CF6, metalness: 0.6, roughness: 0.15,
+        transparent: true, opacity: 0.1
+      });
+      const crystal = new THREE.Mesh(crystalGeo, crystalMat);
+      scene.add(crystal);
+
+      const crystalWireGeo = new THREE.OctahedronGeometry(2.03, 0);
+      const crystalWireMat = new THREE.MeshBasicMaterial({
+        color: 0xA78BFA, wireframe: true, transparent: true, opacity: 0.45
+      });
+      const crystalWire = new THREE.Mesh(crystalWireGeo, crystalWireMat);
+      scene.add(crystalWire);
+
+      // Inner crystal
+      const innerGeo = new THREE.OctahedronGeometry(0.9, 0);
+      const innerMat = new THREE.MeshStandardMaterial({
+        color: 0x7C3AED, metalness: 0.8, roughness: 0.1,
+        transparent: true, opacity: 0.18
+      });
+      const inner = new THREE.Mesh(innerGeo, innerMat);
+      scene.add(inner);
+
+      // Rings
+      const ring1 = new THREE.Mesh(
+        new THREE.TorusGeometry(3, 0.012, 16, 120),
+        new THREE.MeshBasicMaterial({ color: 0x8B5CF6, transparent: true, opacity: 0.18 })
+      );
+      ring1.rotation.x = Math.PI / 2;
+      scene.add(ring1);
+
+      const ring2 = new THREE.Mesh(
+        new THREE.TorusGeometry(2.5, 0.008, 16, 100),
+        new THREE.MeshBasicMaterial({ color: 0xA78BFA, transparent: true, opacity: 0.12 })
+      );
+      ring2.rotation.x = Math.PI / 3;
+      ring2.rotation.y = Math.PI / 4;
+      scene.add(ring2);
+
+      // Floating particles
+      const pCount = 250;
+      const pGeo = new THREE.BufferGeometry();
+      const pPos = new Float32Array(pCount * 3);
+      const pSpeeds = [];
+      for (let i = 0; i < pCount; i++) {
+        pPos[i*3] = (Math.random() - 0.5) * 14;
+        pPos[i*3+1] = (Math.random() - 0.5) * 14;
+        pPos[i*3+2] = (Math.random() - 0.5) * 10;
+        pSpeeds.push(Math.random() * 0.003 + 0.001);
+      }
+      pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+      const pMat = new THREE.PointsMaterial({ color: 0xA78BFA, size: 0.035, transparent: true, opacity: 0.45 });
+      const particles = new THREE.Points(pGeo, pMat);
+      scene.add(particles);
+
+      // Lights
+      scene.add(new THREE.AmbientLight(0xffffff, 0.15));
+      const l1 = new THREE.PointLight(0x8B5CF6, 3, 18);
+      l1.position.set(4, 4, 4);
+      scene.add(l1);
+      const l2 = new THREE.PointLight(0x7C3AED, 2, 15);
+      l2.position.set(-3, -2, 3);
+      scene.add(l2);
+      const l3 = new THREE.PointLight(0xA78BFA, 1.5, 12);
+      l3.position.set(0, 3, -3);
+      scene.add(l3);
+
+      // Visibility optimization
+      let visible = false;
+      ScrollTrigger.create({
+        trigger: '#showcase',
+        start: 'top 85%', end: 'bottom 15%',
+        onEnter: () => visible = true,
+        onLeave: () => visible = false,
+        onEnterBack: () => visible = true,
+        onLeaveBack: () => visible = false
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (!visible) return;
+
+        const t = Date.now() * 0.001;
+
+        crystal.rotation.y += 0.004;
+        crystal.rotation.x = Math.sin(t * 0.3) * 0.1;
+        crystalWire.rotation.copy(crystal.rotation);
+
+        inner.rotation.y -= 0.007;
+        inner.rotation.z += 0.003;
+
+        ring1.rotation.z += 0.002;
+        ring2.rotation.z -= 0.0015;
+        ring2.rotation.x += 0.001;
+
+        // Particles rising
+        const positions = particles.geometry.attributes.position.array;
+        for (let i = 0; i < pCount; i++) {
+          positions[i*3+1] += pSpeeds[i];
+          if (positions[i*3+1] > 7) positions[i*3+1] = -7;
+        }
+        particles.geometry.attributes.position.needsUpdate = true;
+        particles.rotation.y += 0.0004;
+
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      function onResize() {
+        const w = parent.clientWidth, h = parent.clientHeight;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      }
+      window.addEventListener('resize', onResize);
+    })();
+
+  })();
+  </script>
+</body>
+</html>
