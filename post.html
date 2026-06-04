@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Community Hub — The Climb. Connect with fellow climbers, share updates, join groups, and grow together." />
+  <title>Community | The Climb — Ascent Collective</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-dark: #0f1117;
+      --card-bg: #171b26;
+      --border-light: #252a38;
+      --gold: #c9a84c;
+      --gold-dim: rgba(201, 168, 76, 0.2);
+      --text-primary: #f0f2f5;
+      --text-secondary: #9ca3af;
+      --accent-green: #2dd4bf;
+      --hover-bg: #1f2535;
+      --modal-overlay: rgba(10, 11, 15, 0.8);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    /* ----- Navigation ----- */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      background: rgba(15, 17, 23, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-light);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+    .logo-icon {
+      width: 30px;
+      height: 30px;
+      background: linear-gradient(135deg, var(--gold), #b8862c);
+      clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--gold);
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      position: relative; /* Context parent container for absolute popover tracking positioning */
+    }
+    .avatar-small {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #1f2a3e url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23c9a84c"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>') center 55% / 60% no-repeat;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .avatar-small:hover {
+      border-color: var(--gold);
+    }
+
+    /* ----- Minimalist Blurred Profile Dropdown Card ----- */
+    .profile-blur-popup {
+      position: absolute;
+      top: 50px;
+      right: 0;
+      width: 300px;
+      background: rgba(23, 27, 38, 0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      padding: 1.5rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 200;
+    }
+    .profile-blur-popup.active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .profile-pop-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .profile-pop-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--gold-dim) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23c9a84c"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>') center 55% / 60% no-repeat;
+      border: 1px solid var(--gold);
+    }
+    .profile-pop-user info h5 { font-size: 0.95rem; font-weight: 600; color: #fff; }
+    .profile-pop-user info p { font-size: 0.75rem; color: var(--text-secondary); }
+    
+    .profile-pop-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 1rem 0;
+      text-align: center;
+    }
+    .pop-stat-box {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 0.5rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    .pop-stat-num { font-size: 1rem; font-weight: 700; color: var(--gold); }
+    .pop-stat-lbl { font-size: 0.65rem; color: var(--text-secondary); text-transform: uppercase; }
+
+    .profile-pop-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .profile-pop-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0.6rem 0.8rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.8rem;
+      border-radius: 10px;
+      transition: background 0.2s;
+    }
+    .profile-pop-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--gold);
+    }
+    .profile-pop-item.logout {
+      color: #ef4444;
+      margin-top: 0.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 0;
+    }
+    .profile-pop-item.logout:hover {
+      background: rgba(239, 68, 68, 0.1);
+      color: #ef4444;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      background: white;
+      transition: 0.3s;
+    }
+    
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    .mobile-menu { display: none; }
+
+    @media (max-width: 780px) {
+      .nav-links, .nav-right .btn-outline { display: none; }
+      .hamburger { display: flex; }
+      .mobile-menu {
+        display: flex;
+        position: fixed;
+        top: 69px;
+        left: 0;
+        right: 0;
+        background: #0f1117;
+        padding: 1.5rem;
+        flex-direction: column;
+        gap: 1.2rem;
+        border-bottom: 1px solid var(--border-light);
+        transform: translateY(-150%);
+        transition: transform 0.3s ease-in-out;
+        z-index: 99;
+      }
+      .mobile-menu.open { transform: translateY(0); }
+      .mobile-menu a { color: white; text-decoration: none; font-weight: 500; }
+    }
+
+    /* ----- Community Layout ----- */
+    .community-container {
+      max-width: 1400px;
+      margin: 2rem auto;
+      padding: 0 5%;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 2rem;
+    }
+
+    .sidebar {
+      background: var(--card-bg);
+      border-radius: 28px;
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+      padding: 1.5rem 0;
+      height: fit-content;
+      position: sticky;
+      top: 90px;
+    }
+    .filter-section {
+      padding: 0 1.2rem 1rem 1.2rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .filter-title {
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin-bottom: 0.8rem;
+    }
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .filter-chip {
+      background: #1e2436;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-chip.active, .filter-chip:hover {
+      background: var(--gold);
+      color: #0f1117;
+    }
+    
+    .groups-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.2rem 0.5rem;
+    }
+    .groups-header h4 { font-size: 0.9rem; font-weight: 600; }
+    .group-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 1.2rem;
+      transition: background 0.2s;
+      cursor: pointer;
+      border-left: 2px solid transparent;
+    }
+    .group-item:hover {
+      background: var(--hover-bg);
+      border-left-color: var(--gold);
+    }
+    .group-name { font-weight: 500; font-size: 0.9rem; }
+    .group-meta { font-size: 0.7rem; color: var(--text-secondary); }
+    .badge-count {
+      background: #2a3348;
+      padding: 0.2rem 0.5rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+    }
+
+    /* Main Feed */
+    .feed {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+    .create-post {
+      background: var(--card-bg);
+      border-radius: 24px;
+      border: 1px solid var(--border-light);
+      padding: 1.2rem;
+    }
+    .post-input-area {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .post-avatar {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: #2d3748 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23c9a84c"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>') center 55% / 55% no-repeat;
+    }
+    
+    .post-input {
+      flex: 1;
+      background: #0f1117;
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      padding: 0.8rem 1.2rem;
+      color: white;
+      font-size: 0.9rem;
+      min-height: 44px;
+    }
+    .post-input:empty::before {
+      content: attr(data-placeholder);
+      color: var(--text-secondary);
+      pointer-events: none;
+    }
+    
+    .post-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+      padding-left: 56px;
+    }
+    .action-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .action-btn:hover { color: var(--gold); }
+
+    /* Post Card */
+    .post-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+      transition: opacity 0.2s ease;
+    }
+    .post-header {
+      display: flex;
+      justify-content: space-between;
+      padding: 1.2rem 1.2rem 0.4rem;
+    }
+    .post-user {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .user-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #243041 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%239ca3af"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>') center / 55% no-repeat;
+    }
+    .user-info h4 { font-size: 1rem; font-weight: 600; }
+    .post-time { font-size: 0.7rem; color: var(--text-secondary); }
+    .post-content {
+      padding: 0.2rem 1.2rem 1rem 1.2rem;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .post-stats {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.6rem 1.2rem;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+    }
+    .post-footer {
+      display: flex;
+      padding: 0.6rem 1.2rem;
+      gap: 1.5rem;
+    }
+    .footer-action {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+    .footer-action:hover, .footer-action.liked { color: var(--gold); }
+
+    .groups-sort {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+      padding: 0 1.2rem;
+    }
+    .sort-buttons span {
+      font-size: 0.7rem;
+      margin-left: 1rem;
+      cursor: pointer;
+      color: var(--text-secondary);
+    }
+    .sort-buttons .active-sort { color: var(--gold); }
+    .see-all { font-size: 0.7rem; color: var(--gold); text-decoration: none; }
+
+    .btn-outline {
+      border: 1px solid var(--gold);
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      font-size: 0.75rem;
+      background: transparent;
+      color: var(--gold);
+      text-decoration: none;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .btn-outline:hover {
+      background: var(--gold);
+      color: #0f1117;
+    }
+
+    /* ----- Modal/Popup Styling ----- */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--modal-overlay);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 28px;
+      width: 90%;
+      max-width: 540px;
+      padding: 2rem;
+      transform: translateY(-20px);
+      transition: transform 0.3s ease;
+      position: relative;
+    }
+    .modal-overlay.active .modal-card {
+      transform: translateY(0);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .modal-header h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      color: var(--gold);
+    }
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .modal-close:hover { color: white; }
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    .form-control {
+      width: 100%;
+      background: #0f1117;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 0.8rem 1rem;
+      color: white;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .form-control:focus {
+      border-color: var(--gold);
+    }
+    textarea.form-control {
+      resize: none;
+      height: 120px;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 880px) {
+      .community-container { grid-template-columns: 1fr; }
+      .sidebar { position: relative; top: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="#" class="logo"><div class="logo-icon"></div> THE CLIMB</a>
+  <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Coaching</a>
+    <a href="#" class="active">Community</a>
+    <a href="#">Stories</a>
+  </div>
+  <div class="nav-right">
+    <button class="btn-outline trigger-quote-modal">+ New post</button>
+    <div class="avatar-small" id="navAvatarBtn"></div>
+
+    <div class="profile-blur-popup" id="profilePopup">
+      <div class="profile-pop-header">
+        <div class="profile-pop-avatar"></div>
+        <div class="profile-pop-user-info">
+          <h5>Alex Mercer</h5>
+          <p>Summit Member · @alex_climbs</p>
+        </div>
+      </div>
+      <div class="profile-pop-stats">
+        <div class="pop-stat-box">
+          <div class="pop-stat-num">14.2k</div>
+          <div class="pop-stat-lbl">Elevation (m)</div>
+        </div>
+        <div class="pop-stat-box">
+          <div class="pop-stat-num">28</div>
+          <div class="pop-stat-lbl">Peaks Logged</div>
+        </div>
+      </div>
+      <div class="profile-pop-menu">
+        <a href="#" class="profile-pop-item"><i class="far fa-user" style="width: 16px;"></i> My Profile</a>
+        <a href="#" class="profile-pop-item"><i class="fas fa-sliders-h" style="width: 16px;"></i> Account Settings</a>
+        <a href="#" class="profile-pop-item"><i class="far fa-bookmark" style="width: 16px;"></i> Saved Climbing Routes</a>
+        <a href="#" class="profile-pop-item logout"><i class="fas fa-sign-out-alt" style="width: 16px;"></i> Leave Community</a>
+      </div>
+    </div>
+
+  </div>
+  <div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#">Home</a>
+  <a href="#">About</a>
+  <a href="#">Coaching</a>
+  <a href="#">Community</a>
+  <a href="#">Stories</a>
+  <button class="btn-outline trigger-quote-modal" style="margin-top: 0.5rem; text-align: center; width: 100%;">+ New post</button>
+</div>
+
+<div class="modal-overlay" id="quoteModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>Share an Ascent Quote</h3>
+      <button class="modal-close" id="closeModalBtn"><i class="fas fa-times"></i></button>
+    </div>
+    <form id="quoteForm">
+      <div class="form-group">
+        <label for="quoteText">The Quote</label>
+        <textarea id="quoteText" class="form-control" placeholder="“The best view comes after the hardest climb.”" required></textarea>
+      </div>
+      <div class="form-group">
+        <label for="quoteAuthor">Author / Source Attribution</label>
+        <input type="text" id="quoteAuthor" class="form-control" placeholder="Unknown or Anonymous" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-outline" id="cancelModalBtn" style="border-color: transparent; color: var(--text-secondary)">Cancel</button>
+        <button type="submit" class="btn-outline">Publish Post</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="community-container">
+  <aside class="sidebar">
+    <div class="filter-section">
+      <div class="filter-title">UPDATES</div>
+      <div class="filter-tabs">
+        <div class="filter-chip active" data-category="all">All updates</div>
+        <div class="filter-chip" data-category="likes">Likes</div>
+        <div class="filter-chip" data-category="groups">Groups</div>
+        <div class="filter-chip" data-category="mentions">Mentions</div>
+        <div class="filter-chip" data-category="following">Following</div>
+      </div>
+    </div>
+    <div class="groups-header">
+      <h4><i class="fas fa-users" style="margin-right: 8px; color: var(--gold);"></i> Groups · 56</h4>
+      <a href="#" class="see-all">SEE ALL →</a>
+    </div>
+    <div class="groups-sort">
+      <div class="sort-buttons">
+        <span class="active-sort">NEWEST</span>
+        <span>ACTIVE</span>
+        <span>POPULAR</span>
+      </div>
+    </div>
+    <div>
+      <div class="group-item"><div><div class="group-name">Mountain Riders</div><div class="group-meta">5m ago · 2.3k members</div></div><div class="badge-count">12</div></div>
+      <div class="group-item"><div><div class="group-name">Nature Lovers</div><div class="group-meta">85k members · 300 online</div></div><div class="badge-count">🏔️</div></div>
+      <div class="group-item"><div><div class="group-name">Health and Wellness</div><div class="group-meta">120 members · 8 posts today</div></div></div>
+      <div class="group-item"><div><div class="group-name">Architecture Ideas</div><div class="group-meta">35k members · weekly challenge</div></div></div>
+      <div class="group-item"><div><div class="group-name">Geek Culture</div><div class="group-meta">60 members · gaming & growth</div></div></div>
+      <div class="group-item"><div><div class="group-name">Summit Seekers</div><div class="group-meta">2.4k members · active now</div></div></div>
+    </div>
+  </aside>
+
+  <div class="feed" id="communityFeed">
+    <div class="create-post">
+      <div class="post-input-area">
+        <div class="post-avatar"></div>
+        <div class="post-input" contenteditable="true" data-placeholder="Write here or use @ to mention someone..." style="outline: none;"></div>
+      </div>
+      <div class="post-actions">
+        <button class="action-btn"><i class="far fa-image"></i> Photo</button>
+        <button class="action-btn"><i class="far fa-smile"></i> Feeling</button>
+        <button class="action-btn"><i class="fas fa-hashtag"></i> Group</button>
+      </div>
+    </div>
+
+    <div class="post-card" data-category="likes">
+      <div class="post-header">
+        <div class="post-user">
+          <div class="user-avatar" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'%23c9a84c\'><path d=\'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z\'/></svg>');"></div>
+          <div class="user-info"><h4>Christina Olivia</h4><div class="post-time">Aug 10 at 4:30pm · <i class="fas fa-globe"></i></div></div>
+        </div>
+        <i class="fas fa-ellipsis-h" style="color: #6b7280; cursor: pointer;"></i>
+      </div>
+      <div class="post-content">
+        <p>“The climb is never just about the summit — it’s about the strength you find within while ascending. Proud to share that I completed my first 50km mountain run! 🏔️🔥”</p>
+      </div>
+      <div class="post-stats">
+        <span class="like-counter"><i class="fas fa-heart" style="color: var(--gold)"></i> Liked by Jeroen and 34 others</span>
+        <span><i class="far fa-comment"></i> 3 comments</span>
+      </div>
+      <div class="post-footer">
+        <div class="footer-action interactive-like-btn liked"><i class="fas fa-heart"></i> <span>Liked</span></div>
+        <div class="footer-action"><i class="far fa-comment"></i> Comment</div>
+        <div class="footer-action"><i class="fas fa-share"></i> Share</div>
+      </div>
+    </div>
+
+    <div class="post-card" data-category="following">
+      <div class="post-header">
+        <div class="post-user">
+          <div class="user-avatar" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'%2380cbc4\'><path d=\'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0 13c-2 0-3.7-1-4.8-2.5.1-1.7 3.2-2.5 4.8-2.5s4.7.8 4.8 2.5c-1.1 1.5-2.8 2.5-4.8 2.5z\'/></svg>');"></div>
+          <div class="user-info"><h4>Marcus Chen</h4><div class="post-time">Aug 9 at 9:22am</div></div>
+        </div>
+      </div>
+      <div class="post-content">
+        <p>Accountability pods just launched for Q4. Who's in? Let's crush our goals together 💪 #CommunityClimb</p>
+      </div>
+      <div class="post-stats">
+        <span class="like-counter"><i class="far fa-heart"></i> 47 likes</span>
+        <span><i class="far fa-comment"></i> 12 comments</span>
+      </div>
+      <div class="post-footer">
+        <div class="footer-action interactive-like-btn"><i class="far fa-heart"></i> <span>Like</span></div>
+        <div class="footer-action"><i class="far fa-comment"></i> Comment</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // Navigation & Interactive Popup Node Hookups
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const navAvatarBtn = document.getElementById('navAvatarBtn');
+  const profilePopup = document.getElementById('profilePopup');
+  
+  // Post Submission Selectors
+  const quoteModal = document.getElementById('quoteModal');
+  const openModalButtons = document.querySelectorAll('.trigger-quote-modal');
+  const closeModalBtn = document.getElementById('closeModalBtn');
+  const cancelModalBtn = document.getElementById('cancelModalBtn');
+  const quoteForm = document.getElementById('quoteForm');
+  const communityFeed = document.getElementById('communityFeed');
+
+  // Toggle Custom Blurred Profile Dropdown Box Mechanics
+  navAvatarBtn.addEventListener('click', (e) => {
+    e.stopPropagation(); // Stops immediate document body action listener closure
+    profilePopup.classList.toggle('active');
+  });
+
+  // Global closure context routine for absolute tracking elements
+  document.addEventListener('click', (e) => {
+    if (!profilePopup.contains(e.target) && e.target !== navAvatarBtn) {
+      profilePopup.classList.remove('active');
+    }
+  });
+
+  // Mobile navigation drawer controls
+  if (hamburger && mobileMenu) {
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+  }
+
+  // Popup Modal Open Logic
+  openModalButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      quoteModal.classList.add('active');
+      if(mobileMenu.classList.contains('open')) {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+      }
+    });
+  });
+
+  // Popup Modal Close Logic
+  const hideModal = () => { quoteModal.classList.remove('active'); quoteForm.reset(); };
+  closeModalBtn.addEventListener('click', hideModal);
+  cancelModalBtn.addEventListener('click', hideModal);
+  quoteModal.addEventListener('click', (e) => { if (e.target === quoteModal) hideModal(); });
+
+  // Handle Dynamic Submission Injection
+  quoteForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    
+    const textValue = document.getElementById('quoteText').value.trim();
+    const authorValue = document.getElementById('quoteAuthor').value.trim() || 'Anonymous';
+
+    const newCard = document.createElement('div');
+    newCard.className = 'post-card';
+    newCard.setAttribute('data-category', 'following'); 
+    newCard.innerHTML = `
+      <div class="post-header">
+        <div class="post-user">
+          <div class="user-avatar" style="background-image: url('data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'%23c9a84c\'><path d=\'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z\'/></svg>');"></div>
+          <div class="user-info">
+            <h4>Alex Mercer (You)</h4>
+            <div class="post-time">Just now · <i class="fas fa-globe"></i></div>
+          </div>
+        </div>
+        <i class="fas fa-ellipsis-h" style="color: #6b7280; cursor: pointer;"></i>
+      </div>
+      <div class="post-content">
+        <p style="font-style: italic; font-weight: 500; font-size: 1.05rem; border-left: 3px solid var(--gold); padding-left: 12px; margin: 0.5rem 0;">
+          “${textValue}”
+        </p>
+        <span style="color: var(--text-secondary); font-size: 0.8rem; display:block; padding-left: 15px;">— ${authorValue}</span>
+      </div>
+      <div class="post-stats">
+        <span class="like-counter"><i class="far fa-heart"></i> 0 likes</span>
+        <span><i class="far fa-comment"></i> 0 comments</span>
+      </div>
+      <div class="post-footer">
+        <div class="footer-action interactive-like-btn"><i class="far fa-heart"></i> <span>Like</span></div>
+        <div class="footer-action"><i class="far fa-comment"></i> Comment</div>
+      </div>
+    `;
+
+    communityFeed.insertBefore(newCard, communityFeed.children[1]);
+    hideModal();
+    document.querySelector('.filter-chip[data-category="all"]').click();
+  });
+
+  // Like Toggle Handler
+  document.body.addEventListener('click', function(e) {
+    const likeBtn = e.target.closest('.interactive-like-btn');
+    if (!likeBtn) return;
+
+    const postCard = likeBtn.closest('.post-card');
+    const labelSpan = likeBtn.querySelector('span');
+    const icon = likeBtn.querySelector('i');
+    const displayCounter = postCard.querySelector('.like-counter');
+
+    const isLiked = likeBtn.classList.toggle('liked');
+    
+    if (isLiked) {
+      icon.className = 'fas fa-heart';
+      labelSpan.textContent = 'Liked';
+      displayCounter.innerHTML = `<i class="fas fa-heart" style="color: var(--gold)"></i> Liked by you and others`;
+      postCard.setAttribute('data-category', 'likes');
+    } else {
+      icon.className = 'far fa-heart';
+      labelSpan.textContent = 'Like';
+      displayCounter.innerHTML = `<i class="far fa-heart"></i> Modified by you`;
+    }
+  });
+
+  // Interactive Updates Category Filtering Engine
+  const chips = document.querySelectorAll('.filter-chip');
+  const postCards = document.getElementsByClassName('post-card');
+
+  chips.forEach(chip => {
+    chip.addEventListener('click', function() {
+      chips.forEach(c => c.classList.remove('active'));
+      this.classList.add('active');
+
+      const targetCategory = this.getAttribute('data-category');
+
+      Array.from(postCards).forEach(card => {
+        const cardCategory = card.getAttribute('data-category');
+        
+        if (targetCategory === 'all' || cardCategory === targetCategory) {
+          card.style.display = 'block';
+          card.style.opacity = '1';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Group sorting mock switch triggers
+  const sortSpans = document.querySelectorAll('.sort-buttons span');
+  sortSpans.forEach(span => {
+    span.addEventListener('click', function() {
+      sortSpans.forEach(s => s.classList.remove('active-sort'));
+      this.classList.add('active-sort');
+    });
+  });
+</script>
+</body>
+</html>
